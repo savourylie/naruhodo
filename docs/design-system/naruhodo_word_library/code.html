@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Naruhodo | Word Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Noto+Serif+JP:wght@400;600;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #fff8f5;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .serif-jp { font-family: 'Noto Serif JP', serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .card-hover-effect {
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .card-hover-effect:hover {
+            border-color: #7e7570;
+            transform: translateY(-2px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#4a4643",
+                      "surface-container-low": "#fcf2eb",
+                      "on-tertiary-container": "#86847c",
+                      "surface-container-highest": "#eae1da",
+                      "background-paper": "#FAF6ED",
+                      "on-secondary": "#ffffff",
+                      "warning-red": "#B91C1C",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#1f1b17",
+                      "primary-fixed-dim": "#ccc5c2",
+                      "secondary": "#b6191a",
+                      "secondary-fixed": "#ffdad6",
+                      "on-surface-variant": "#4d4540",
+                      "tertiary-fixed": "#e6e2d9",
+                      "on-secondary-container": "#fffbff",
+                      "on-background": "#1f1b17",
+                      "secondary-fixed-dim": "#ffb4ab",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#888380",
+                      "primary-container": "#1e1b19",
+                      "on-secondary-fixed": "#410002",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#342f2b",
+                      "surface": "#fff8f5",
+                      "on-tertiary-fixed-variant": "#484741",
+                      "tertiary-container": "#1c1c16",
+                      "tertiary-fixed-dim": "#c9c6be",
+                      "on-primary-fixed": "#1e1b19",
+                      "primary-fixed": "#e9e1dd",
+                      "secondary-container": "#d9352f",
+                      "surface-tint": "#625d5b",
+                      "primary": "#000000",
+                      "surface-variant": "#eae1da",
+                      "kango-green": "#2D6A4F",
+                      "surface-bright": "#fff8f5",
+                      "outline-variant": "#d0c4be",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#f0e6e0",
+                      "surface-muted": "#E7E2D4",
+                      "onomatopoeia-purple": "#7E57C2",
+                      "surface-dim": "#e2d8d2",
+                      "error": "#ba1a1a",
+                      "tertiary": "#000000",
+                      "outline": "#7e7570",
+                      "inverse-primary": "#ccc5c2",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#93000b",
+                      "background": "#fff8f5",
+                      "gairaigo-orange": "#D97706",
+                      "surface-container": "#f6ece6",
+                      "on-tertiary-fixed": "#1c1c16",
+                      "wago-blue": "#457B9D",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#f9efe8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-max": "1024px",
+                      "stack-md": "1rem",
+                      "stack-lg": "2rem",
+                      "card-padding-mobile": "1.5rem",
+                      "card-padding": "3rem",
+                      "margin-page": "2rem",
+                      "stack-sm": "0.5rem",
+                      "gutter-grid": "1.5rem"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "ruby-text": ["Noto Serif JP"],
+                      "card-kanji": ["Noto Serif JP"],
+                      "headline-lg": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "card-kanji-mobile": ["Noto Serif JP"],
+                      "japanese-reading": ["Noto Serif JP"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "ruby-text": ["12px", {"lineHeight": "1", "fontWeight": "400"}],
+                      "card-kanji": ["48px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "card-kanji-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "japanese-reading": ["20px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Top Navigation (Mobile Only) -->
+<header class="lg:hidden fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-background border-b border-outline-variant">
+<h1 class="font-headline-lg text-headline-lg font-semibold text-on-surface">Naruhodo</h1>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer" data-icon="settings">settings</span>
+<span class="material-symbols-outlined cursor-pointer" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<!-- Sidebar Navigation (Desktop Only) -->
+<aside class="hidden lg:flex flex-col py-stack-lg gap-stack-md h-full w-64 fixed left-0 top-0 bg-surface-container-low z-40 border-r border-outline-variant">
+<div class="px-6 mb-8">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">Naruhodo</h1>
+<p class="text-on-surface-variant opacity-70 text-sm mt-1">Intermediate Japanese</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-4 px-6 py-3 text-primary font-bold border-r-4 border-secondary bg-surface-container-highest transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-caps text-label-caps">Dictionary</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="font-label-caps text-label-caps">Flashcards</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-caps text-label-caps">Progress</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-container-highest transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-label-caps text-label-caps hover:opacity-90 transition-opacity">
+                Start Practice
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-20 lg:pt-8 px-4 lg:px-margin-page pb-24 lg:pb-12 max-w-container-max mx-auto">
+<!-- Search & Global Controls -->
+<div class="mb-stack-lg space-y-6">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+</div>
+<input class="w-full pl-12 pr-12 py-4 bg-background border border-outline-variant focus:border-primary focus:ring-0 transition-colors text-body-lg font-body-lg rounded-lg" placeholder="Search Tranche 1..." type="text"/>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none opacity-40">
+<kbd class="border border-outline px-1.5 py-0.5 rounded text-xs font-sans">/</kbd>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label-caps text-label-caps">ALL</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-muted text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline transition-colors">和語</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-muted text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline transition-colors">漢語</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-muted text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline transition-colors">外来語</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-muted text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline transition-colors">擬音・擬態語</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-muted text-on-surface-variant font-label-caps text-label-caps border border-outline-variant hover:border-outline transition-colors">副詞</button>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Show Furigana</span>
+<button class="w-11 h-6 bg-outline-variant rounded-full transition-colors relative p-0.5" onclick="this.classList.toggle('bg-primary'); this.querySelector('div').classList.toggle('translate-x-5')">
+<div class="w-5 h-5 bg-white rounded-full transition-transform transform"></div>
+</button>
+</div>
+</div>
+</div>
+<div class="mb-stack-md flex items-baseline gap-3">
+<h2 class="font-headline-lg text-headline-lg text-primary">Tranche 1</h2>
+<span class="text-on-surface-variant opacity-60 font-body-md text-body-md">100 Essential Words</span>
+</div>
+<!-- Word Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card: 結構 -->
+<div class="bg-background-paper p-8 border border-surface-muted rounded-lg flex flex-col items-center justify-center relative card-hover-effect cursor-pointer min-h-[220px]">
+<div class="absolute top-4 right-4 flex gap-2">
+<span class="material-symbols-outlined text-warning-red text-xl" data-icon="warning" style="font-variation-settings: 'FILL' 1;" title="False Friend">warning</span>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-kango-green/10 text-kango-green px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase rounded">Kango</span>
+</div>
+<ruby class="font-card-kanji text-card-kanji serif-jp text-primary">結構<rt class="font-ruby-text text-ruby-text text-on-surface-variant mb-1">けっこう</rt></ruby>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant italic">Splendid, enough</p>
+</div>
+<!-- Card: 勉強 -->
+<div class="bg-background-paper p-8 border border-surface-muted rounded-lg flex flex-col items-center justify-center relative card-hover-effect cursor-pointer min-h-[220px]">
+<div class="absolute top-4 right-4">
+<span class="material-symbols-outlined text-warning-red text-xl" data-icon="warning" style="font-variation-settings: 'FILL' 1;" title="False Friend">warning</span>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-kango-green/10 text-kango-green px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase rounded">Kango</span>
+</div>
+<ruby class="font-card-kanji text-card-kanji serif-jp text-primary">勉強<rt class="font-ruby-text text-ruby-text text-on-surface-variant mb-1">べんきょう</rt></ruby>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant italic">Study</p>
+</div>
+<!-- Card: 気持ち -->
+<div class="bg-background-paper p-8 border border-surface-muted rounded-lg flex flex-col items-center justify-center relative card-hover-effect cursor-pointer min-h-[220px]">
+<div class="absolute top-4 left-4">
+<span class="bg-wago-blue/10 text-wago-blue px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase rounded">Wago</span>
+</div>
+<ruby class="font-card-kanji text-card-kanji serif-jp text-primary">気持ち<rt class="font-ruby-text text-ruby-text text-on-surface-variant mb-1">きもち</rt></ruby>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant italic">Feeling, mood</p>
+</div>
+<!-- Card: アルバイト -->
+<div class="bg-background-paper p-8 border border-surface-muted rounded-lg flex flex-col items-center justify-center relative card-hover-effect cursor-pointer min-h-[220px]">
+<div class="absolute top-4 left-4">
+<span class="bg-gairaigo-orange/10 text-gairaigo-orange px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase rounded">Gairaigo</span>
+</div>
+<span class="font-card-kanji text-card-kanji serif-jp text-primary">アルバイト</span>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant italic">Part-time job</p>
+</div>
+<!-- Card: わくわく -->
+<div class="bg-background-paper p-8 border border-surface-muted rounded-lg flex flex-col items-center justify-center relative card-hover-effect cursor-pointer min-h-[220px]">
+<div class="absolute top-4 left-4">
+<span class="bg-onomatopoeia-purple/10 text-onomatopoeia-purple px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase rounded">Onomatopoeia</span>
+</div>
+<span class="font-card-kanji text-card-kanji serif-jp text-primary">わくわく</span>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant italic">Excitedly</p>
+</div>
+<!-- Card: 絶好 -->
+<div class="bg-background-paper p-8 border border-surface-muted rounded-lg flex flex-col items-center justify-center relative card-hover-effect cursor-pointer min-h-[220px]">
+<div class="absolute top-4 left-4">
+<span class="bg-kango-green/10 text-kango-green px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase rounded">Kango</span>
+</div>
+<ruby class="font-card-kanji text-card-kanji serif-jp text-primary">絶好<rt class="font-ruby-text text-ruby-text text-on-surface-variant mb-1">ぜっこう</rt></ruby>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant italic">Perfect, ideal</p>
+</div>
+<!-- Card: 懐かしい -->
+<div class="bg-background-paper p-8 border border-surface-muted rounded-lg flex flex-col items-center justify-center relative card-hover-effect cursor-pointer min-h-[220px]">
+<div class="absolute top-4 left-4">
+<span class="bg-wago-blue/10 text-wago-blue px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase rounded">Wago</span>
+</div>
+<ruby class="font-card-kanji text-card-kanji serif-jp text-primary">懐かしい<rt class="font-ruby-text text-ruby-text text-on-surface-variant mb-1">なつかしい</rt></ruby>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant italic">Nostalgic</p>
+</div>
+<!-- Card: 結局 -->
+<div class="bg-background-paper p-8 border border-surface-muted rounded-lg flex flex-col items-center justify-center relative card-hover-effect cursor-pointer min-h-[220px]">
+<div class="absolute top-4 left-4">
+<span class="bg-kango-green/10 text-kango-green px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase rounded">Kango</span>
+</div>
+<ruby class="font-card-kanji text-card-kanji serif-jp text-primary">結局<rt class="font-ruby-text text-ruby-text text-on-surface-variant mb-1">けっきょく</rt></ruby>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant italic">After all, eventually</p>
+</div>
+<!-- Card: たまたま -->
+<div class="bg-background-paper p-8 border border-surface-muted rounded-lg flex flex-col items-center justify-center relative card-hover-effect cursor-pointer min-h-[220px]">
+<div class="absolute top-4 left-4">
+<span class="bg-on-tertiary-container/10 text-on-tertiary-container px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase rounded">Adverb</span>
+</div>
+<span class="font-card-kanji text-card-kanji serif-jp text-primary">たまたま</span>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant italic">By chance</p>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="mt-16 flex flex-col items-center">
+<button class="px-8 py-3 border border-outline text-on-surface-variant font-label-caps text-label-caps rounded hover:bg-surface-container transition-colors">
+                Load More from Tranche 1
+            </button>
+<p class="mt-4 text-outline font-label-caps text-[10px]">Showing 9 of 100 words</p>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-4 pb-safe bg-background/95 backdrop-blur-md border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-caps text-[10px] mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="font-label-caps text-[10px] mt-1">Practice</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Keyboard shortcut handling
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/') {
+                e.preventDefault();
+                document.querySelector('input[type="text"]').focus();
+            }
+        });
+
+        // Simple Toggle Furigana logic for demonstration
+        const toggleBtn = document.querySelector('button[onclick]');
+        let furiganaVisible = true;
+        toggleBtn.addEventListener('click', () => {
+            furiganaVisible = !furiganaVisible;
+            document.querySelectorAll('rt').forEach(rt => {
+                rt.style.visibility = furiganaVisible ? 'visible' : 'hidden';
+            });
+        });
+
+        // Atmospheric Micro-interaction for cards
+        document.querySelectorAll('.card-hover-effect').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.opacity = '0.7';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.opacity = '1';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Naruhodo | Practice Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Noto+Serif+JP:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-flip-container {
+            perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#4a4643",
+                        "surface-container-low": "#fcf2eb",
+                        "on-tertiary-container": "#86847c",
+                        "surface-container-highest": "#eae1da",
+                        "background-paper": "#FAF6ED",
+                        "on-secondary": "#ffffff",
+                        "warning-red": "#B91C1C",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1f1b17",
+                        "primary-fixed-dim": "#ccc5c2",
+                        "secondary": "#b6191a",
+                        "secondary-fixed": "#ffdad6",
+                        "on-surface-variant": "#4d4540",
+                        "tertiary-fixed": "#e6e2d9",
+                        "on-secondary-container": "#fffbff",
+                        "on-background": "#1f1b17",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#888380",
+                        "primary-container": "#1e1b19",
+                        "on-secondary-fixed": "#410002",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#342f2b",
+                        "surface": "#fff8f5",
+                        "on-tertiary-fixed-variant": "#484741",
+                        "tertiary-container": "#1c1c16",
+                        "tertiary-fixed-dim": "#c9c6be",
+                        "on-primary-fixed": "#1e1b19",
+                        "primary-fixed": "#e9e1dd",
+                        "secondary-container": "#d9352f",
+                        "surface-tint": "#625d5b",
+                        "primary": "#000000",
+                        "surface-variant": "#eae1da",
+                        "kango-green": "#2D6A4F",
+                        "surface-bright": "#fff8f5",
+                        "outline-variant": "#d0c4be",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#f0e6e0",
+                        "surface-muted": "#E7E2D4",
+                        "onomatopoeia-purple": "#7E57C2",
+                        "surface-dim": "#e2d8d2",
+                        "error": "#ba1a1a",
+                        "tertiary": "#000000",
+                        "outline": "#7e7570",
+                        "inverse-primary": "#ccc5c2",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#93000b",
+                        "background": "#fff8f5",
+                        "gairaigo-orange": "#D97706",
+                        "surface-container": "#f6ece6",
+                        "on-tertiary-fixed": "#1c1c16",
+                        "wago-blue": "#457B9D",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f9efe8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1024px",
+                        "stack-md": "1rem",
+                        "stack-lg": "2rem",
+                        "card-padding-mobile": "1.5rem",
+                        "card-padding": "3rem",
+                        "margin-page": "2rem",
+                        "stack-sm": "0.5rem",
+                        "gutter-grid": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "ruby-text": ["Noto Serif JP"],
+                        "card-kanji": ["Noto Serif JP"],
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "card-kanji-mobile": ["Noto Serif JP"],
+                        "japanese-reading": ["Noto Serif JP"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "ruby-text": ["12px", {"lineHeight": "1", "fontWeight": "400"}],
+                        "card-kanji": ["48px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "card-kanji-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "japanese-reading": ["20px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-page h-16 max-w-container-max mx-auto bg-background border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<span class="font-headline-lg text-headline-lg font-semibold text-on-surface">Naruhodo</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Library</a>
+<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1" href="#">Practice</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Review</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-opacity" data-icon="settings">settings</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-opacity" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-24 md:pb-8 px-margin-page flex flex-col items-center justify-center">
+<div class="w-full max-w-container-max flex flex-col items-center">
+<!-- Progress Indicator -->
+<div class="w-full max-w-[640px] mb-8">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Practice Session: JLPT N2</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">14 / 40</span>
+</div>
+<div class="w-full h-1 bg-surface-variant overflow-hidden">
+<div class="w-[35%] h-full bg-primary"></div>
+</div>
+</div>
+<!-- Word Card (Flipped State) -->
+<div class="w-full max-w-[640px] h-[520px] bg-surface border border-surface-muted rounded shadow-sm flex flex-col overflow-hidden relative">
+<!-- Category & False Friend Flag -->
+<div class="p-6 flex justify-between items-start">
+<span class="px-3 py-1 bg-kango-green bg-opacity-10 text-kango-green font-label-caps text-label-caps rounded-full">漢語</span>
+<div class="flex items-center gap-2 bg-error-container text-warning-red px-3 py-1 rounded">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+<span class="font-label-caps text-label-caps">FALSE FRIEND</span>
+</div>
+</div>
+<!-- Card Content -->
+<div class="flex-grow px-card-padding flex flex-col justify-center text-center">
+<!-- Japanese Word & Reading -->
+<div class="mb-stack-lg">
+<ruby class="font-card-kanji text-card-kanji text-on-surface block mb-2">
+                            結構 <rt class="font-ruby-text text-ruby-text text-on-surface-variant tracking-normal">けっこう</rt>
+</ruby>
+<button class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="volume_up">volume_up</span>
+</button>
+</div>
+<!-- Divider -->
+<hr class="border-outline-variant w-16 mx-auto mb-stack-lg"/>
+<!-- Meaning -->
+<div class="mb-stack-lg">
+<h2 class="font-body-lg text-body-lg text-on-surface font-semibold mb-2">相當地；不用了（婉拒）</h2>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-tight">Kekkou • Sufficient / Quite</p>
+</div>
+<!-- False Friend Warning Box -->
+<div class="bg-error-container/40 border border-error-container p-4 rounded mb-stack-lg text-left">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-warning-red shrink-0" data-icon="priority_high">priority_high</span>
+<p class="text-on-error-container text-sm leading-relaxed">
+<strong class="font-bold">注意：</strong>與中文「結構」意思不同，且為多義詞，常被誤解。
+                            </p>
+</div>
+</div>
+<!-- Example Sentence -->
+<div class="text-left bg-surface-container-low p-4 border-l-4 border-outline-variant">
+<p class="font-japanese-reading text-japanese-reading text-on-surface mb-1">コーヒーは<span class="font-bold underline decoration-primary/30">結構</span>です。</p>
+<p class="font-body-md text-body-md text-on-surface-variant">咖啡就不必了（婉拒）。</p>
+</div>
+</div>
+<!-- Card Footer Actions -->
+<div class="p-6 grid grid-cols-2 gap-4 border-t border-outline-variant bg-surface-bright">
+<button class="flex items-center justify-center gap-2 py-3 border border-outline text-on-surface font-label-caps text-label-caps hover:bg-surface-variant transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+                        STILL LEARNING
+                    </button>
+<button class="flex items-center justify-center gap-2 py-3 bg-primary text-on-primary font-label-caps text-label-caps hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+                        KNOW THIS
+                    </button>
+</div>
+</div>
+<!-- Practice Navigation -->
+<div class="w-full max-w-[640px] mt-8 flex justify-between items-center px-4">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                    PREVIOUS WORD
+                </button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps group">
+                    NEXT WORD
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 pb-safe bg-background border-t border-outline-variant backdrop-blur-md z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-caps text-[10px] mt-1">Library</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="font-label-caps text-[10px] mt-1">Practice</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</div>
+</nav>
+<!-- Visual Polish: Background Grid -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-[0.03]" style="background-image: radial-gradient(#000 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
+<script>
+        // Simple Micro-interaction for Audio Button
+        const audioBtn = document.querySelector('button .material-symbols-outlined[data-icon="volume_up"]').parentElement;
+        audioBtn.addEventListener('click', () => {
+            audioBtn.classList.add('scale-110', 'text-primary');
+            setTimeout(() => {
+                audioBtn.classList.remove('scale-110', 'text-primary');
+            }, 200);
+        });
+    </script>
+</body></html>

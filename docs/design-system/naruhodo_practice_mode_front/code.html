@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Noto+Serif+JP:wght@400;600;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#4a4643",
+                    "surface-container-low": "#fcf2eb",
+                    "on-tertiary-container": "#86847c",
+                    "surface-container-highest": "#eae1da",
+                    "background-paper": "#FAF6ED",
+                    "on-secondary": "#ffffff",
+                    "warning-red": "#B91C1C",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#1f1b17",
+                    "primary-fixed-dim": "#ccc5c2",
+                    "secondary": "#b6191a",
+                    "secondary-fixed": "#ffdad6",
+                    "on-surface-variant": "#4d4540",
+                    "tertiary-fixed": "#e6e2d9",
+                    "on-secondary-container": "#fffbff",
+                    "on-background": "#1f1b17",
+                    "secondary-fixed-dim": "#ffb4ab",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#888380",
+                    "primary-container": "#1e1b19",
+                    "on-secondary-fixed": "#410002",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#342f2b",
+                    "surface": "#fff8f5",
+                    "on-tertiary-fixed-variant": "#484741",
+                    "tertiary-container": "#1c1c16",
+                    "tertiary-fixed-dim": "#c9c6be",
+                    "on-primary-fixed": "#1e1b19",
+                    "primary-fixed": "#e9e1dd",
+                    "secondary-container": "#d9352f",
+                    "surface-tint": "#625d5b",
+                    "primary": "#000000",
+                    "surface-variant": "#eae1da",
+                    "kango-green": "#2D6A4F",
+                    "surface-bright": "#fff8f5",
+                    "outline-variant": "#d0c4be",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#f0e6e0",
+                    "surface-muted": "#E7E2D4",
+                    "onomatopoeia-purple": "#7E57C2",
+                    "surface-dim": "#e2d8d2",
+                    "error": "#ba1a1a",
+                    "tertiary": "#000000",
+                    "outline": "#7e7570",
+                    "inverse-primary": "#ccc5c2",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#93000b",
+                    "background": "#fff8f5",
+                    "gairaigo-orange": "#D97706",
+                    "surface-container": "#f6ece6",
+                    "on-tertiary-fixed": "#1c1c16",
+                    "wago-blue": "#457B9D",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f9efe8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1024px",
+                    "stack-md": "1rem",
+                    "stack-lg": "2rem",
+                    "card-padding-mobile": "1.5rem",
+                    "card-padding": "3rem",
+                    "margin-page": "2rem",
+                    "stack-sm": "0.5rem",
+                    "gutter-grid": "1.5rem"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "ruby-text": ["Noto Serif JP"],
+                    "card-kanji": ["Noto Serif JP"],
+                    "headline-lg": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "card-kanji-mobile": ["Noto Serif JP"],
+                    "japanese-reading": ["Noto Serif JP"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "ruby-text": ["12px", {"lineHeight": "1", "fontWeight": "400"}],
+                    "card-kanji": ["48px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "card-kanji-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "japanese-reading": ["20px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    font-family: "Inter", sans-serif
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.perspective-1000 {
+    perspective: 1000px
+    }
+.preserve-3d {
+    transform-style: preserve-3d
+    }
+.backface-hidden {
+    backface-visibility: hidden
+    }
+.rotate-y-180 {
+    transform: rotatey(180deg)
+    }
+.flipped {
+    transform: rotatey(180deg)
+    }
+.flashcard-inner {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)
+    }
+/* Subtle background texture for the "tactile" feel */
+.academic-grain {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCu9kVkkcY6qsJDRnDC9yMWIMuzbx9IXKGwAxV2oT0BLxdFHHMuEWn-Bv3X2V0KqgvsmMIstXRqo4NuJfwmPWQE-tWSZp6BiW7aP8akvIHbKPSR1_0-SKcQPH4mktHn7zziMFXQ2Eu2r5lJEKuGFb8Ni7V4ve88_5Be8CNKB4c4BFTSd5t2YBg-ZVpf3k5udKSI5K8YZXLQa_DFokYdubEdt49D1bIQEzWPlTROdWzhiq7nvAM1fGYitkpKHSXmoWM1uEMVUYZmxvs);
+    opacity: 0.03
+    }</style>
+</head>
+<body class="bg-background text-on-background overflow-hidden h-screen flex flex-col items-center justify-center relative">
+<!-- Static Grain Overlay -->
+<div class="fixed inset-0 academic-grain pointer-events-none"></div>
+<!-- Header Overlay (Top Bar) -->
+<header class="fixed top-0 left-0 w-full px-margin-page h-20 flex items-center justify-between z-50">
+<button class="group flex items-center gap-stack-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span class="font-label-caps text-label-caps">Back to Library</span>
+</button>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Tranche 1</span>
+<div class="flex items-center gap-stack-sm">
+<span class="font-headline-lg text-headline-lg text-primary">14</span>
+<span class="font-body-md text-body-md text-outline">/ 200</span>
+</div>
+</div>
+</header>
+<!-- Main Practice Area -->
+<main class="w-full max-w-container-max flex flex-col items-center px-margin-page">
+<!-- The Flashcard Container -->
+<div class="perspective-1000 w-full max-w-[600px] aspect-[4/3] cursor-pointer group" onclick="flipCard()">
+<div class="flashcard-inner relative w-full h-full preserve-3d" id="flashcard-inner">
+<!-- Front Side -->
+<div class="absolute inset-0 bg-surface border border-surface-muted rounded-xl flex flex-col items-center justify-center backface-hidden p-card-padding">
+<span class="font-card-kanji text-card-kanji text-primary mb-stack-md">大丈夫</span>
+<div class="absolute bottom-6 right-6 opacity-20">
+<span class="material-symbols-outlined text-[48px]">ink_pen</span>
+</div>
+</div>
+<!-- Back Side -->
+<div class="absolute inset-0 bg-surface border border-surface-muted rounded-xl rotate-y-180 backface-hidden p-card-padding flex flex-col">
+<div class="w-full flex justify-between items-start mb-stack-md">
+<div class="flex flex-col">
+<span class="font-ruby-text text-ruby-text text-on-surface-variant">だいじょうぶ</span>
+<span class="font-japanese-reading text-japanese-reading text-primary">大丈夫</span>
+</div>
+<div class="px-3 py-1 bg-wago-blue/10 text-wago-blue rounded-full font-label-caps text-label-caps">
+                            WAGO
+                        </div>
+</div>
+<hr class="border-surface-muted mb-stack-md"/>
+<div class="flex-grow">
+<h3 class="font-label-caps text-label-caps text-outline mb-2">MEANING</h3>
+<p class="font-body-lg text-body-lg text-on-surface mb-stack-md">Safe, all right, okay, alright.</p>
+<h3 class="font-label-caps text-label-caps text-outline mb-2">EXAMPLE</h3>
+<p class="font-body-md text-body-md text-on-surface-variant italic">
+                            「大丈夫ですよ、心配しないでください。」
+                        </p>
+<p class="text-[14px] text-outline mt-1 font-body-md">
+                            "It's okay, please don't worry."
+                        </p>
+</div>
+<!-- Evaluation Actions (Hidden until flipped) -->
+<div class="flex gap-4 pt-4">
+<button class="flex-1 py-3 border border-outline rounded-lg font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">AGAIN</button>
+<button class="flex-1 py-3 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps hover:opacity-90 transition-opacity">GOOD</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Instruction Message -->
+<div class="mt-stack-lg text-center transition-opacity duration-300" id="instruction">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Press <span class="bg-surface-container-highest px-2 py-1 rounded text-primary font-bold">Space</span> or Click to Flip
+            </p>
+</div>
+<!-- Desktop Flip Button (Visible on hover or specifically for focus) -->
+<div class="mt-stack-lg flex gap-4">
+<button class="flex items-center gap-stack-sm px-stack-lg py-3 bg-surface-container-high border border-outline-variant rounded-full font-label-caps text-label-caps hover:border-primary transition-all active:scale-95" id="flip-btn" onclick="flipCard()">
+<span class="material-symbols-outlined text-[20px]">flip</span>
+                FLIP CARD
+            </button>
+</div>
+</main>
+<!-- Footer: Keyboard Shortcuts -->
+<footer class="fixed bottom-0 left-0 w-full py-8 px-margin-page flex justify-center items-center pointer-events-none">
+<div class="flex gap-stack-lg opacity-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">keyboard_tab</span>
+<span class="font-label-caps text-[10px]">SPACE — FLIP</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span class="font-label-caps text-[10px]">LEFT — AGAIN</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+<span class="font-label-caps text-[10px]">RIGHT — GOOD</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span class="font-label-caps text-[10px]">ESC — EXIT</span>
+</div>
+</div>
+</footer>
+<!-- Decorative Illustration Background (Low Contrast) -->
+<div class="absolute -bottom-24 -right-24 opacity-5 pointer-events-none select-none">
+<img class="w-[600px] h-[600px] object-contain" data-alt="A large, minimalist Japanese Enso circle painted with a single broad ink brush stroke on a textured bone-white background. The aesthetic is extremely clean and archival, reflecting a sophisticated academic tone. The lighting is soft and diffuse, emphasizing the tactile quality of the paper and the deep charcoal pigments of the ink." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB279ehcdpKOfXyFQilPwZFNnFtFa7D97D-KGdh1qrDWNHUewierb-70gybN76dk-BPJ_97s7z687yTlOHOtJt10JT5HNexMRxYqNEYl4Hz3dHEa_l0NCS4WOHK1RgaU32H_asWmmqmh01DDpm_vD5szOCxmpbADESLSLTLTwNefjcjoXrq5EjKWjCkbeSDZxr49qHpsKxXRpWejjg3mxSEJVSO0FfoGFTl5O0Acj9nNCkI_0NkEond5DKB7CN4ScyC8V6OEgvcYcY"/>
+</div>
+<script>
+        let isFlipped = false;
+
+        function flipCard() {
+            const card = document.getElementById('flashcard-inner');
+            const instruction = document.getElementById('instruction');
+            const flipBtn = document.getElementById('flip-btn');
+
+            isFlipped = !isFlipped;
+            
+            if (isFlipped) {
+                card.classList.add('flipped');
+                instruction.style.opacity = '0';
+                flipBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">undo</span> RESET';
+            } else {
+                card.classList.remove('flipped');
+                instruction.style.opacity = '1';
+                flipBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">flip</span> FLIP CARD';
+            }
+        }
+
+        // Keyboard Event Listeners
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                flipCard();
+            }
+            if (e.code === 'Escape') {
+                window.history.back();
+            }
+            if (isFlipped) {
+                if (e.code === 'ArrowRight' || e.code === 'ArrowLeft') {
+                    // Logic for next card / again would go here
+                    // Visual feedback for interaction
+                    const side = e.code === 'ArrowRight' ? 'GOOD' : 'AGAIN';
+                    console.log(`Selected: ${side}`);
+                }
+            }
+        });
+    </script>
+</body></html>
