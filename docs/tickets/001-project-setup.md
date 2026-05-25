@@ -1,7 +1,7 @@
 # [TICKET-001] Project Setup — Next.js + TypeScript + Tailwind + Static Export
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: None
@@ -12,10 +12,10 @@ Scaffold the Naruhodo application: a Next.js (App Router) + TypeScript project s
 Keep this ticket to bootstrapping only — design tokens, fonts, data, and navigation arrive in later tickets. The goal is a minimal, building skeleton.
 
 ## Acceptance Criteria
-- [ ] `npm run dev` starts the app and serves a styled placeholder page at `/` with no console or compile errors.
-- [ ] `npm run build` completes and emits a static site to `out/` (static export enabled, no server runtime required).
-- [ ] Tailwind is wired up — a Tailwind utility class applied in `app/page.tsx` visibly takes effect.
-- [ ] TypeScript is configured in strict mode and `npm run build` passes type-checking.
+- [x] `npm run dev` starts the app and serves a styled placeholder page at `/` with no console or compile errors.
+- [x] `npm run build` completes and emits a static site to `out/` (static export enabled, no server runtime required).
+- [x] Tailwind is wired up — a Tailwind utility class applied in `app/page.tsx` visibly takes effect.
+- [x] TypeScript is configured in strict mode and `npm run build` passes type-checking.
 
 ## Implementation Notes
 - Key files: `package.json`, `next.config.mjs` (set `output: 'export'`, `images.unoptimized: true` since there is no image server), `tsconfig.json` (strict), `tailwind.config.ts`, `postcss.config.mjs`, `app/layout.tsx`, `app/page.tsx`, `app/globals.css`, `.gitignore`.

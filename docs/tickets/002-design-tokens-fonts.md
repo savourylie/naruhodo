@@ -1,10 +1,10 @@
 # [TICKET-002] Design Tokens, Fonts & Global Styles
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #001
+- Requires: #001 ✅
 
 ## Description
 Translate the Naruhodo design system into a reusable token layer so every later UI ticket pulls from one source of truth. This encodes the colors, typography scale, spacing rhythm, and corner radii from `DESIGN.md` into the Tailwind theme, and wires the two typefaces — **Noto Serif JP** for Japanese characters and **Inter** for UI/Chinese — via `next/font`. It sits right after scaffolding because all components depend on these tokens and fonts being available.

@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 0     |
+| ✅ Done        | 1     |
 | 🔧 In Progress | 0     |
-| 📋 Pending     | 1     |
-| 🚫 Blocked     | 26    |
+| 📋 Pending     | 2     |
+| 🚫 Blocked     | 24    |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -23,9 +23,9 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | #   | Ticket                                                                                          | Status    | Depends On | Notes |
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ---------- | ----- |
-| 001 | [Project Setup — Next.js + TS + Tailwind + Static Export](./001-project-setup.md)               | `pending` | —          | Scaffolding |
-| 002 | [Design Tokens, Fonts & Global Styles](./002-design-tokens-fonts.md)                            | `blocked` | #001       |       |
-| 003 | [Word Data Model, TS Types & Validation Schema](./003-word-data-model.md)                       | `blocked` | #001       | Core data contract |
+| 001 | [Project Setup — Next.js + TS + Tailwind + Static Export](./001-project-setup.md)               | `done` | —          | Scaffolding |
+| 002 | [Design Tokens, Fonts & Global Styles](./002-design-tokens-fonts.md)                            | `pending` | #001 ✅ | Unblocked — #001 done |
+| 003 | [Word Data Model, TS Types & Validation Schema](./003-word-data-model.md)                       | `pending` | #001 ✅ | Core data contract — unblocked |
 | 004 | [Seed Dataset + Data Loader](./004-seed-dataset-loader.md)                                      | `blocked` | #003       | ~40–80 word seed |
 | 005 | [App Shell & Top Navigation](./005-app-shell-navigation.md)                                     | `blocked` | #002       |       |
 | 006 | [**TEST: Checkpoint 0 — Foundation Scaffold**](./006-test-checkpoint-0-foundation-scaffold.md)  | `blocked` | #004, #005 | Gate: Phase 1 |

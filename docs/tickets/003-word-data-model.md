@@ -1,10 +1,10 @@
 # [TICKET-003] Word Data Model, TS Types & Validation Schema
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #001
+- Requires: #001 ✅
 
 ## Description
 Define the core data contract for the entire app — the `Word` type — exactly once, in TypeScript, with a matching runtime validation schema. The PRD calls the word JSON object "the core data contract of the whole project" (§5), so getting the shape and the category taxonomy right here unblocks the seed data, the cards, search, and the import tooling.
