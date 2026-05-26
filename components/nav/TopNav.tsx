@@ -11,6 +11,11 @@ const links = [
 export default function TopNav() {
   const pathname = usePathname();
 
+  // Practice is a full-screen, minimal-chrome stage (TICKET-014): hide the global
+  // nav there so the card dominates and the in-page "Back to Library" is the sole
+  // exit. startsWith so future /practice/... subroutes stay chromeless too.
+  if (pathname.startsWith('/practice')) return null;
+
   // Exact-match home so `/` doesn't match every route; prefix-match practice so
   // future `/practice/...` subroutes stay active.
   const isActive = (href: string) =>

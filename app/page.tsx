@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 
 import CategoryFilter from '@/components/library/CategoryFilter';
 import SearchBar from '@/components/library/SearchBar';
@@ -71,11 +72,25 @@ export default function Home() {
   // empty, so an empty `filtered` can only mean "search found no matches").
   const isEmpty = filtered.length === 0;
 
+  // "Start Practice" carries the Library's current scope into /practice. Search
+  // text is intentionally excluded — Practice scopes by category/tranche only. The
+  // next/link query object percent-encodes the CJK category for us.
+  const practiceQuery: Record<string, string> = { tranche: String(tranche) };
+  if (activeCategory) practiceQuery.category = activeCategory;
+
   return (
     <main className="mx-auto max-w-container-max px-margin-page py-stack-lg">
-      <h1 className="text-headline-lg text-on-surface">
-        Tranche {tranche} · {trancheTotal} Essential Words
-      </h1>
+      <div className="flex flex-col gap-stack-md md:flex-row md:items-center md:justify-between">
+        <h1 className="text-headline-lg text-on-surface">
+          Tranche {tranche} · {trancheTotal} Essential Words
+        </h1>
+        <Link
+          href={{ pathname: '/practice', query: practiceQuery }}
+          className="self-start rounded border border-on-surface bg-on-surface px-stack-lg py-stack-md text-body-md text-paper transition-opacity motion-reduce:transition-none hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-paper md:self-auto"
+        >
+          Start Practice
+        </Link>
+      </div>
 
       <SearchBar
         value={query}
