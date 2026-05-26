@@ -9,9 +9,9 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 3     |
+| ✅ Done        | 4     |
 | 🔧 In Progress | 0     |
-| 📋 Pending     | 2     |
+| 📋 Pending     | 1     |
 | 🚫 Blocked     | 22    |
 | ⏸️ Deferred    | 0     |
 
@@ -26,9 +26,9 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | 001 | [Project Setup — Next.js + TS + Tailwind + Static Export](./001-project-setup.md)               | `done` | —          | Scaffolding |
 | 002 | [Design Tokens, Fonts & Global Styles](./002-design-tokens-fonts.md)                            | `done` | #001 ✅ | Implemented & verified |
 | 003 | [Word Data Model, TS Types & Validation Schema](./003-word-data-model.md)                       | `done` | #001 ✅ | Core data contract — types, zod schema, categoryMeta |
-| 004 | [Seed Dataset + Data Loader](./004-seed-dataset-loader.md)                                      | `pending` | #003 ✅ | ~40–80 word seed — unblocked (#003 done) |
+| 004 | [Seed Dataset + Data Loader](./004-seed-dataset-loader.md)                                      | `done` | #003 ✅ | 52-entry seed (6 types, 11 false friends) + `lib/data.ts` loader |
 | 005 | [App Shell & Top Navigation](./005-app-shell-navigation.md)                                     | `pending` | #002 ✅ | Unblocked — #002 done |
-| 006 | [**TEST: Checkpoint 0 — Foundation Scaffold**](./006-test-checkpoint-0-foundation-scaffold.md)  | `blocked` | #004, #005 | Gate: Phase 1 |
+| 006 | [**TEST: Checkpoint 0 — Foundation Scaffold**](./006-test-checkpoint-0-foundation-scaffold.md)  | `blocked` | #004 ✅, #005 | Gate: Phase 1 |
 
 ## Phase 2 — Library & Search
 
@@ -36,7 +36,7 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ----- |
 | 007 | [Category Chip & False-Friend Badge](./007-category-chip-false-friend-badge.md)                 | `blocked` | #006, #003 ✅, #002 ✅ | Gate: Phase 1 |
 | 008 | [Word Card (Library Grid) Component](./008-word-card-component.md)                               | `blocked` | #007        |       |
-| 009 | [Library Page — Grid, Tranche Heading & Load-More](./009-library-page-grid.md)                  | `blocked` | #008, #004  | Home `/` |
+| 009 | [Library Page — Grid, Tranche Heading & Load-More](./009-library-page-grid.md)                  | `blocked` | #008, #004 ✅ | Home `/` |
 | 010 | [Multi-Key Search + `/` Focus Shortcut](./010-multi-key-search.md)                              | `blocked` | #009        | PRD §10 search |
 | 011 | [Category Filter Chips](./011-category-filter-chips.md)                                          | `blocked` | #009        |       |
 | 012 | [**TEST: Checkpoint 1 — Library & Search**](./012-test-checkpoint-1-library-search.md)          | `blocked` | #010, #011  | Gate: Phase 2 |

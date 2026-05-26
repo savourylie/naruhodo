@@ -4,7 +4,7 @@
 `blocked`
 
 ## Dependencies
-- Requires: #004, #005
+- Requires: #004 ✅, #005
 
 ## Description
 This is the Phase 1 gate. It verifies that the project foundation — Next.js static-export scaffold, design token + font layer, the word data model and seed data, and the navigation shell — all integrate and run cleanly before any feature work begins.

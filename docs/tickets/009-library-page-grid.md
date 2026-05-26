@@ -4,7 +4,7 @@
 `blocked`
 
 ## Dependencies
-- Requires: #008, #004
+- Requires: #008, #004 ✅
 
 ## Description
 Assemble the Library (home) page: the responsive grid of Word Cards that is the app's primary surface. Per the Word Library mockup it shows a section heading ("Tranche 1 · 100 Essential Words"), a multi-column grid of cards, a "Load More" control, and a "Showing X of Y words" status line. This is where the seed data (TICKET-004) and the Word Card (TICKET-008) first come together into a usable screen.
