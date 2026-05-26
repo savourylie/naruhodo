@@ -2,11 +2,12 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams, type ReadonlyURLSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams, type ReadonlyURLSearchParams } from 'next/navigation';
 
 import FlipCard from '@/components/cards/FlipCard';
 import { getWords } from '@/lib/data';
 import { WORD_TYPES, categoryMeta, type Word, type WordType } from '@/lib/types';
+import { useKeyboard } from '@/lib/useKeyboard';
 
 /**
  * The scoped slice the deck steps through, plus its display label and a stable
@@ -92,14 +93,48 @@ interface DeckRunnerProps {
  * Owns the live deck state (current index + flip) and renders the stage. Mounted
  * fresh per scope (see PracticeDeck), so `index`/`flipped` always start clean.
  *
- * Keyboard control of the deck (Space/←/→/Esc) is TICKET-015 — deliberately NOT
- * wired here. The card and every control are native <button>s, so click plus
- * Enter/Space on a focused control already work without extra handlers.
+ * Keyboard control (Space = flip, ←/→ = prev/next, Esc = exit) is wired via
+ * useKeyboard (TICKET-015): one document listener, scoped to this mount and torn
+ * down on unmount. Space is prevent-defaulted so it can't scroll the page and so a
+ * focused control's native Space-activation is superseded (flip always wins); Enter
+ * is left unbound, so it still natively activates a focused <button>.
  */
 function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
+  const router = useRouter();
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const count = deck.length;
+
+  // Defined above the empty-state early return so the keyboard hook below can be
+  // called UNCONDITIONALLY (Rules of Hooks). These touch only index/count/setters —
+  // never `current`/`atStart`/`atEnd`, which stay below the early return.
+  const flip = () => setFlipped((f) => !f);
+  // Moving to another card always shows its front (AC3) — reset the flip on every
+  // step. The bounds guards (plus the disabled buttons below) keep the index in range,
+  // so ← at the start and → at the end are inert: clamping that matches the Prev/Next
+  // buttons exactly (AC2).
+  const goPrev = () => {
+    if (index > 0) {
+      setIndex((i) => i - 1);
+      setFlipped(false);
+    }
+  };
+  const goNext = () => {
+    if (index < count - 1) {
+      setIndex((i) => i + 1);
+      setFlipped(false);
+    }
+  };
+
+  // Deck keyboard controls (TICKET-015). ' ' is Space. Bound only while this deck is
+  // mounted; Esc returns to the Library — the same destination as the visible Back
+  // link below. Declared before any early return so the hook order stays stable.
+  useKeyboard({
+    ArrowLeft: goPrev,
+    ArrowRight: goNext,
+    ' ': flip,
+    Escape: () => router.push('/'),
+  });
 
   // The only way out of Practice (TopNav is hidden on /practice), so it's shared by
   // the empty state and the live stage. Title-case per the front mockup — unlike the
@@ -137,23 +172,6 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
   const current = deck[index];
   const atStart = index === 0;
   const atEnd = index === count - 1;
-
-  const flip = () => setFlipped((f) => !f);
-  // Moving to another card always shows its front (AC3) — reset the flip on every
-  // step. The bounds guards plus the disabled buttons below keep the index in range
-  // (no overflow past either end, AC2).
-  const goPrev = () => {
-    if (index > 0) {
-      setIndex((i) => i - 1);
-      setFlipped(false);
-    }
-  };
-  const goNext = () => {
-    if (index < count - 1) {
-      setIndex((i) => i + 1);
-      setFlipped(false);
-    }
-  };
 
   // Shared styling for the two quiet, text-only deck-nav buttons.
   const navButton =
@@ -218,6 +236,17 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
           </button>
         </div>
       </div>
+
+      {/* Subtle keyboard legend (TICKET-015) — decorative, so hidden from assistive
+          tech: the controls are real <button>s with their own labels and the counter
+          is announced via aria-live. text-label-caps uppercases the text, so the
+          source casing here is for readability only. */}
+      <footer
+        aria-hidden="true"
+        className="px-margin-page pb-stack-lg text-center text-label-caps text-on-surface-variant opacity-40"
+      >
+        Space — Flip · ← Prev · → Next · Esc — Exit
+      </footer>
     </main>
   );
 }
