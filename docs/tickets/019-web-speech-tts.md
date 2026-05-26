@@ -1,10 +1,10 @@
 # [TICKET-019] Web Speech TTS Playback
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #016
+- Requires: #016 ✅
 
 ## Description
 Give words a voice using the browser's built-in Web Speech API (`SpeechSynthesis`) with a `ja-JP` utterance — zero cost, zero backend (PRD §7, P1 §9). An audio button on the flip-card back (and optionally the Library card) speaks the word aloud, directly attacking the "看得懂、唸不出" pain point. The `audio` field stays reserved for future real recordings (§5, §11).

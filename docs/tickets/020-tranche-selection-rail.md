@@ -1,10 +1,10 @@
 # [TICKET-020] Tranche Selection & Progression Rail
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #016
+- Requires: #016 ✅
 
 ## Description
 Introduce the tranche (批次) mechanic that delivers the PRD's "背得完" feeling — finite, masterable batches rather than an endless word sea (§1, §6, §9 P1). A left progression rail lists the tranches (e.g. Tranche 1 · 1–200 · Fundamental, Tranche 2 · 201–400 · Intermediate, …) with the active one highlighted, and selecting a tranche scopes both the Library grid and the Practice deck to that batch.

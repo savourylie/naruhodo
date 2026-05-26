@@ -1,10 +1,10 @@
 # [TICKET-017] Furigana Toggle & Ruby Rendering
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #016
+- Requires: #016 ✅
 
 ## Description
 Add the furigana (振假名) toggle and the `<ruby>` rendering it controls (PRD §4.4, P1). By default the card front hides furigana — that's the whole point of "testing the reading" (§4.1). When the user flips the "Show Furigana" toggle on, the kana reading renders as ruby above the word (and above kanji in example sentences) to lower difficulty on demand.

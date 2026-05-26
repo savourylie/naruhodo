@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 15    |
+| ✅ Done        | 16    |
 | 🔧 In Progress | 0     |
-| 📋 Pending     | 1     |
-| 🚫 Blocked     | 11    |
+| 📋 Pending     | 4     |
+| 🚫 Blocked     | 7     |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -48,16 +48,16 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | 013 | [Flip Card Component (Front / Back + Animation)](./013-flip-card-component.md)                  | `done` | #012 ✅, #007 ✅ | Flip card — front/back + 3D flip; verified |
 | 014 | [Practice Mode Page — Deck, Counter & Prev/Next](./014-practice-mode-page.md)                   | `done` | #013 ✅, #005 ✅ | Deck, counter, prev/next; scoped Start Practice; built & reviewed |
 | 015 | [Practice Keyboard Controls](./015-practice-keyboard-controls.md)                               | `done` | #014 ✅ | ←/→/Space/Esc + bottom legend; built & reviewed |
-| 016 | [**TEST: Checkpoint 2 — Practice Mode**](./016-test-checkpoint-2-practice-mode.md)              | `pending` | #014 ✅, #015 ✅  | Gate: Phase 3 — unblocked (#015 done) |
+| 016 | [**TEST: Checkpoint 2 — Practice Mode**](./016-test-checkpoint-2-practice-mode.md)              | `done` | #014 ✅, #015 ✅  | Gate: Phase 3 — all ACs verified (Playwright + build) |
 
 ## Phase 4 — Experience Layer (P1)
 
 | #   | Ticket                                                                                          | Status    | Depends On              | Notes |
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------------------- | ----- |
-| 017 | [Furigana Toggle & Ruby Rendering](./017-furigana-toggle-ruby.md)                               | `blocked` | #016                    | PRD §10 |
-| 018 | [繁 / 簡 Chinese Meaning Toggle](./018-traditional-simplified-toggle.md)                         | `blocked` | #016                    | PRD §10 |
-| 019 | [Web Speech TTS Playback](./019-web-speech-tts.md)                                              | `blocked` | #016                    | PRD §10 (`ja-JP`) |
-| 020 | [Tranche Selection & Progression Rail](./020-tranche-selection-rail.md)                         | `blocked` | #016                    |       |
+| 017 | [Furigana Toggle & Ruby Rendering](./017-furigana-toggle-ruby.md)                               | `pending` | #016 ✅                | PRD §10 · Unblocked (#016 done) |
+| 018 | [繁 / 簡 Chinese Meaning Toggle](./018-traditional-simplified-toggle.md)                         | `pending` | #016 ✅                | PRD §10 · Unblocked (#016 done) |
+| 019 | [Web Speech TTS Playback](./019-web-speech-tts.md)                                              | `pending` | #016 ✅                | PRD §10 (`ja-JP`) · Unblocked (#016 done) |
+| 020 | [Tranche Selection & Progression Rail](./020-tranche-selection-rail.md)                         | `pending` | #016 ✅                | Unblocked (#016 done) |
 | 021 | [Progress Tracking & "Batch Complete" Sense](./021-progress-tracking.md)                        | `blocked` | #020                    |       |
 | 022 | [**TEST: Checkpoint 3 — Experience Layer (P1)**](./022-test-checkpoint-3-experience-layer.md)   | `blocked` | #017, #018, #019, #021  | Gate: Phase 4 |
 

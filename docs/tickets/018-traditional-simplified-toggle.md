@@ -1,10 +1,10 @@
 # [TICKET-018] 繁 / 簡 Chinese Meaning Toggle
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #016
+- Requires: #016 ✅
 
 ## Description
 Add the Traditional/Simplified Chinese toggle (PRD §4.4, carried over from the Ogden site). The dataset carries both `meaning_zh_tw` and `meaning_zh_cn` for every word (and `example.zh`); this toggle switches which is shown everywhere meanings appear — Library cards, search results, and the Practice card back. The interface language stays Traditional Chinese (PRD §8); only the meaning text switches.
