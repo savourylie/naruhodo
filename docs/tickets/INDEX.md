@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 7     |
+| ✅ Done        | 8     |
 | 🔧 In Progress | 0     |
 | 📋 Pending     | 1     |
-| 🚫 Blocked     | 19    |
+| 🚫 Blocked     | 18    |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -35,8 +35,8 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | #   | Ticket                                                                                          | Status    | Depends On  | Notes |
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ----- |
 | 007 | [Category Chip & False-Friend Badge](./007-category-chip-false-friend-badge.md)                 | `done` | #006 ✅, #003 ✅, #002 ✅ | CategoryChip + FalseFriendBadge built |
-| 008 | [Word Card (Library Grid) Component](./008-word-card-component.md)                               | `pending` | #007 ✅      | Unblocked — #007 done |
-| 009 | [Library Page — Grid, Tranche Heading & Load-More](./009-library-page-grid.md)                  | `blocked` | #008, #004 ✅ | Home `/` |
+| 008 | [Word Card (Library Grid) Component](./008-word-card-component.md)                               | `done` | #007 ✅      | WordCard built & verified |
+| 009 | [Library Page — Grid, Tranche Heading & Load-More](./009-library-page-grid.md)                  | `pending` | #008 ✅, #004 ✅ | Home `/` — unblocked |
 | 010 | [Multi-Key Search + `/` Focus Shortcut](./010-multi-key-search.md)                              | `blocked` | #009        | PRD §10 search |
 | 011 | [Category Filter Chips](./011-category-filter-chips.md)                                          | `blocked` | #009        |       |
 | 012 | [**TEST: Checkpoint 1 — Library & Search**](./012-test-checkpoint-1-library-search.md)          | `blocked` | #010, #011  | Gate: Phase 2 |
