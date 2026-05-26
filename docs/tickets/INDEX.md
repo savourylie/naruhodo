@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 14    |
+| ✅ Done        | 15    |
 | 🔧 In Progress | 0     |
 | 📋 Pending     | 1     |
-| 🚫 Blocked     | 12    |
+| 🚫 Blocked     | 11    |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -47,8 +47,8 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ----- |
 | 013 | [Flip Card Component (Front / Back + Animation)](./013-flip-card-component.md)                  | `done` | #012 ✅, #007 ✅ | Flip card — front/back + 3D flip; verified |
 | 014 | [Practice Mode Page — Deck, Counter & Prev/Next](./014-practice-mode-page.md)                   | `done` | #013 ✅, #005 ✅ | Deck, counter, prev/next; scoped Start Practice; built & reviewed |
-| 015 | [Practice Keyboard Controls](./015-practice-keyboard-controls.md)                               | `pending` | #014 ✅ | Unblocked — #014 done; ←/→/Space/Esc |
-| 016 | [**TEST: Checkpoint 2 — Practice Mode**](./016-test-checkpoint-2-practice-mode.md)              | `blocked` | #014 ✅, #015  | Gate: Phase 3 |
+| 015 | [Practice Keyboard Controls](./015-practice-keyboard-controls.md)                               | `done` | #014 ✅ | ←/→/Space/Esc + bottom legend; built & reviewed |
+| 016 | [**TEST: Checkpoint 2 — Practice Mode**](./016-test-checkpoint-2-practice-mode.md)              | `pending` | #014 ✅, #015 ✅  | Gate: Phase 3 — unblocked (#015 done) |
 
 ## Phase 4 — Experience Layer (P1)
 

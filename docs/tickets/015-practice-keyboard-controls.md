@@ -1,7 +1,7 @@
 # [TICKET-015] Practice Keyboard Controls
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #014 ✅
@@ -10,10 +10,10 @@
 Add the keyboard navigation that makes Practice Mode fast and Ogden-faithful (PRD §4.6): `←` / `→` move to the previous / next word, `Space` flips the current card, and `Esc` exits back to the Library. These shortcuts are the difference between a clicky demo and a real drilling tool, so they're a focused ticket layered onto the working Practice page.
 
 ## Acceptance Criteria
-- [ ] `←` selects the previous word and `→` the next, wrapping/clamping consistently with the on-screen Prev/Next buttons; the counter updates.
-- [ ] `Space` flips the current card front↔back and does not scroll the page.
-- [ ] `Esc` exits Practice Mode and returns to the Library (`/`).
-- [ ] Shortcuts are active only on the Practice screen and are cleaned up on unmount (no leaked listeners, no interference with the Library's `/` shortcut).
+- [x] `←` selects the previous word and `→` the next, wrapping/clamping consistently with the on-screen Prev/Next buttons; the counter updates.
+- [x] `Space` flips the current card front↔back and does not scroll the page.
+- [x] `Esc` exits Practice Mode and returns to the Library (`/`).
+- [x] Shortcuts are active only on the Practice screen and are cleaned up on unmount (no leaked listeners, no interference with the Library's `/` shortcut).
 
 ## Design Reference
 > `docs/design-system/naruhodo_practice_mode_front/screen.png` (legend: "SPACE — FLIP / LEFT / RIGHT / ESC — EXIT")
