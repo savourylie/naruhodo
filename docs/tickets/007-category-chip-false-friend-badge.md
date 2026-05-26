@@ -4,7 +4,7 @@
 `blocked`
 
 ## Dependencies
-- Requires: #006, #003, #002
+- Requires: #006, #003, #002 ✅
 
 ## Description
 Build the two small metadata markers that recur on every card: the **category chip** (a desaturated pill naming the word's type — Wago/Kango/Gairaigo/Onomatopoeia/Adverb) and the **false-friend badge** (a warning-red marker flagging `is_false_friend` words). These are tiny, reusable, and depended on by the Word Card (TICKET-008) and the Flip Card (TICKET-013), so they're built first in Phase 2.

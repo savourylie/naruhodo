@@ -1,10 +1,10 @@
 # [TICKET-005] App Shell & Top Navigation
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #002
+- Requires: #002 ✅
 
 ## Description
 Build the global application shell: the top navigation bar and the route structure that frames every screen. The mockups show a restrained top nav — wordmark "Naruhodo" on the left, primary links (Library, Practice) center/left, and quiet settings/account affordances on the right. This establishes the two routes the rest of the app hangs off (`/` Library, `/practice` Practice) and the active-state treatment.
