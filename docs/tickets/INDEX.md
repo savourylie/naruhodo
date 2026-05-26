@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 10    |
+| ✅ Done        | 11    |
 | 🔧 In Progress | 0     |
 | 📋 Pending     | 1     |
-| 🚫 Blocked     | 16    |
+| 🚫 Blocked     | 15    |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -38,8 +38,8 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | 008 | [Word Card (Library Grid) Component](./008-word-card-component.md)                               | `done` | #007 ✅      | WordCard built & verified |
 | 009 | [Library Page — Grid, Tranche Heading & Load-More](./009-library-page-grid.md) | `done` | #008 ✅, #004 ✅ | Home `/` grid, tranche heading & load-more |
 | 010 | [Multi-Key Search + `/` Focus Shortcut](./010-multi-key-search.md) | `done` | #009 ✅ | Multi-key search + `/` focus; built & reviewed |
-| 011 | [Category Filter Chips](./011-category-filter-chips.md) | `pending` | #009 ✅ | Unblocked — #009 done |
-| 012 | [**TEST: Checkpoint 1 — Library & Search**](./012-test-checkpoint-1-library-search.md)          | `blocked` | #010 ✅, #011  | Gate: Phase 2 |
+| 011 | [Category Filter Chips](./011-category-filter-chips.md) | `done` | #009 ✅ | Filter row + AND-composed search; built & reviewed |
+| 012 | [**TEST: Checkpoint 1 — Library & Search**](./012-test-checkpoint-1-library-search.md)          | `pending` | #010 ✅, #011 ✅  | Gate: Phase 2 — unblocked (#011 done) |
 
 ## Phase 3 — Practice Mode
 

@@ -1,10 +1,10 @@
 # [TICKET-012] TEST: Checkpoint 1 — Library & Search
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #010 ✅, #011
+- Requires: #010 ✅, #011 ✅
 
 ## Description
 This is the Phase 2 gate. It verifies the Library is fully usable for browsing and lookup — the grid, the multi-key search, and the category filter all work individually and in combination — before Practice Mode is built on top.

@@ -1,7 +1,7 @@
 # [TICKET-011] Category Filter Chips
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #009 ✅
@@ -10,10 +10,10 @@
 Add the category filter row that lets users narrow the Library to one word type — the classification that is "most informative for Chinese speakers" (PRD §4.2). Per the Word Library mockup it's a horizontal row of chips: "ALL" plus 和語 / 漢語 / 外来語 / 擬音・擬態語 / 副詞, with the active chip emphasized (the mockup shows ALL filled charcoal). The filter composes with search so the two narrow the grid together.
 
 ## Acceptance Criteria
-- [ ] A filter row renders "ALL" + one chip per `WordType` present in the data, sourced from `categoryMeta` (TICKET-003).
-- [ ] Selecting a category filters the grid to that type; "ALL" clears the filter; the active chip is visually emphasized (filled/active state).
-- [ ] Category filter and search apply together (e.g. filter 漢語 then search a reading narrows within 漢語).
-- [ ] The active filter is reflected in the "Showing X of Y" count and respects the Load-More paging.
+- [x] A filter row renders "ALL" + one chip per `WordType` present in the data, sourced from `categoryMeta` (TICKET-003).
+- [x] Selecting a category filters the grid to that type; "ALL" clears the filter; the active chip is visually emphasized (filled/active state).
+- [x] Category filter and search apply together (e.g. filter 漢語 then search a reading narrows within 漢語).
+- [x] The active filter is reflected in the "Showing X of Y" count and respects the Load-More paging.
 
 ## Design Reference
 > `docs/design-system/naruhodo_word_library/screen.png` (filter row: ALL active, 和語/漢語/外来語/擬音・擬態語/副詞)
