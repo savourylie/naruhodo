@@ -2,10 +2,12 @@
 
 import { useMemo, useState } from 'react';
 
+import CategoryFilter from '@/components/library/CategoryFilter';
 import SearchBar from '@/components/library/SearchBar';
 import WordGrid from '@/components/library/WordGrid';
-import { getTranches, getWords } from '@/lib/data';
+import { getCategories, getTranches, getWords } from '@/lib/data';
 import { searchWords } from '@/lib/search';
+import type { WordType } from '@/lib/types';
 
 // Cards revealed per page: start at 9 (a 3x3 block on desktop) and grow by 9 on
 // each "Load More" — matches the "Showing 9 of N" Word Library mockup.
@@ -14,21 +16,25 @@ const PAGE_SIZE = 9;
 /**
  * Library (home) page — the app's primary surface (TICKET-009). Renders the
  * seed vocabulary as a responsive grid of Word Cards under a tranche heading,
- * with a multi-key search box (TICKET-010), a "Load More" control, a
- * "Showing X of Y words" status line, and a calm empty state for no matches.
+ * with a multi-key search box (TICKET-010), a category filter row (TICKET-011),
+ * a "Load More" control, a "Showing X of Y words" status line, and a calm empty
+ * state for no matches.
  *
- * The full word list is held here; search (TICKET-010) narrows it before a
- * slice is passed to <WordGrid>, and query + pagination state live in this
- * (client) component. The category filter (TICKET-011) will chain in as another
- * pure filter before pagination, so the grid keeps receiving a plain subset.
+ * The full word list is held here; the category filter and search chain as pure
+ * filters that narrow it before a slice is passed to <WordGrid>. Query,
+ * active-category, and pagination state all live in this (client) component so
+ * the two filters compose (AND) before pagination — the grid always receives a
+ * plain subset.
  */
 export default function Home() {
   // Source list: the full tranche. Already ordered by freq_rank in
   // data/words.json; treat as read-only (shared module instance).
   const allWords = getWords();
   const tranche = getTranches()[0] ?? 1;
+  const categories = getCategories();
 
   const [query, setQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState<WordType | null>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   // Reset pagination on every query change so clearing the box returns to a
@@ -40,10 +46,22 @@ export default function Home() {
     setVisibleCount(PAGE_SIZE);
   };
 
-  // Search narrows the list before pagination. allWords is a stable module
-  // reference, so this memoizes effectively on `query`. The category filter
-  // (TICKET-011) will chain in here as another pure filter.
-  const filtered = useMemo(() => searchWords(allWords, query), [allWords, query]);
+  // Same pagination reset as search: switching category restarts at a clean
+  // first page (null = the "ALL" chip, i.e. no category filter).
+  const handleCategoryChange = (next: WordType | null) => {
+    setActiveCategory(next);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  // Category filter then search, narrowing the list before pagination (AND
+  // semantics — order is irrelevant). allWords is a stable module reference, so
+  // this memoizes on `query` + `activeCategory`.
+  const filtered = useMemo(() => {
+    const byCategory = activeCategory
+      ? allWords.filter((w) => w.type === activeCategory)
+      : allWords;
+    return searchWords(byCategory, query);
+  }, [allWords, query, activeCategory]);
 
   // Heading count describes the tranche, not the result set, so it stays full.
   const trancheTotal = allWords.length;
@@ -63,6 +81,16 @@ export default function Home() {
         value={query}
         onChange={handleQueryChange}
         placeholder={`Search Tranche ${tranche}…`}
+        className="mt-stack-lg"
+      />
+
+      {/* Filter row sits beneath the search bar and outside the empty/grid
+          branch below, so the chips stay visible (and clearable) even when a
+          search within the active category returns no matches. */}
+      <CategoryFilter
+        categories={categories}
+        active={activeCategory}
+        onChange={handleCategoryChange}
         className="mt-stack-lg"
       />
 
