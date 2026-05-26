@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "validate:schema": "npx -y tsx scripts/validate-schema.ts"
+    "validate:schema": "npx -y tsx scripts/validate-schema.ts",
+    "validate:data": "npx -y tsx scripts/validate-data.ts"
   },
   "dependencies": {
     "next": "16.2.6",
