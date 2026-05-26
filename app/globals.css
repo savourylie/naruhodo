@@ -1,3 +1,74 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    /* Naruhodo narrative palette — canonical hex from DESIGN.md frontmatter. */
+    --color-paper: #faf6ed; /* background / paper */
+    --color-on-surface: #1f1b17; /* charcoal body text (canonical; prose #1C1917 is a doc typo) */
+    --color-on-surface-variant: #4d4540; /* secondary text */
+    --color-surface-muted: #e7e2d4; /* borders — flat elevation, no shadows */
+    --color-outline-variant: #d0c4be;
+    --color-warning-red: #b91c1c; /* false friends only — use sparingly */
+    --color-wago-blue: #457b9d; /* 和語 */
+    --color-kango-green: #2d6a4f; /* 漢語 */
+    --color-gairaigo-orange: #d97706; /* 外来語 */
+    --color-onomatopoeia-purple: #7e57c2; /* 擬音語・擬態語 */
+  }
+
+  html {
+    /* Inter is the document-wide default; serif is opt-in for Japanese. The
+       --font-inter var comes from the next/font className on <html>. */
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--color-paper); /* warm paper, never white */
+    color: var(--color-on-surface); /* charcoal, never #000 */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@layer components {
+  /* Hero kanji: serif, responsive 36px (mobile) -> 48px (>=768px). */
+  .text-card-kanji {
+    @apply font-serif;
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+  }
+
+  @media (min-width: 768px) {
+    .text-card-kanji {
+      font-size: 48px;
+    }
+  }
+
+  /* Metadata caps: Inter, uppercase, wide tracking. */
+  .text-label-caps {
+    @apply font-sans uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1em;
+  }
+
+  /* Japanese reading / example line: serif 20px. */
+  .text-japanese-reading {
+    @apply font-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  /* Furigana / ruby text. */
+  .text-ruby-text {
+    @apply font-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1;
+  }
+}

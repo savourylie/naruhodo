@@ -1,5 +1,26 @@
 import type { Metadata } from 'next';
+import { Inter, Noto_Serif_JP } from 'next/font/google';
 import './globals.css';
+
+// UI / Latin text. Inter is a variable font (no `weight` needed); its latin
+// subset is preloadable.
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+});
+
+// Japanese serif. Noto Serif JP has no preloadable Japanese subset in next/font's
+// metadata, so `preload` MUST be false — otherwise the build throws "Preload is
+// enabled but no subsets were specified". Omit `subsets` entirely (passing
+// ['japanese'] errors with "Unknown subset") and pin the two weights the design
+// tokens use: 400 (japanese-reading / ruby-text) and 600 (card-kanji).
+const notoSerifJP = Noto_Serif_JP({
+  weight: ['400', '600'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-noto-serif-jp',
+});
 
 export const metadata: Metadata = {
   title: 'Naruhodo（なるほど）',
@@ -13,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja">
+    <html lang="ja" className={`${inter.variable} ${notoSerifJP.variable}`}>
       <body>{children}</body>
     </html>
   );
