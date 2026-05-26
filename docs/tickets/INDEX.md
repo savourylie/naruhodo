@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 5     |
+| ✅ Done        | 6     |
 | 🔧 In Progress | 0     |
 | 📋 Pending     | 1     |
-| 🚫 Blocked     | 21    |
+| 🚫 Blocked     | 20    |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -28,13 +28,13 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | 003 | [Word Data Model, TS Types & Validation Schema](./003-word-data-model.md)                       | `done` | #001 ✅ | Core data contract — types, zod schema, categoryMeta |
 | 004 | [Seed Dataset + Data Loader](./004-seed-dataset-loader.md)                                      | `done` | #003 ✅ | 52-entry seed (6 types, 11 false friends) + `lib/data.ts` loader |
 | 005 | [App Shell & Top Navigation](./005-app-shell-navigation.md)                                     | `done` | #002 ✅ | Top nav shell + `/practice` route; verified in browser |
-| 006 | [**TEST: Checkpoint 0 — Foundation Scaffold**](./006-test-checkpoint-0-foundation-scaffold.md)  | `pending` | #004 ✅, #005 ✅ | Unblocked — #005 done (Gate: Phase 1) |
+| 006 | [**TEST: Checkpoint 0 — Foundation Scaffold**](./006-test-checkpoint-0-foundation-scaffold.md)  | `done` | #004 ✅, #005 ✅ | Gate: Phase 1 — all ACs pass |
 
 ## Phase 2 — Library & Search
 
 | #   | Ticket                                                                                          | Status    | Depends On  | Notes |
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ----- |
-| 007 | [Category Chip & False-Friend Badge](./007-category-chip-false-friend-badge.md)                 | `blocked` | #006, #003 ✅, #002 ✅ | Gate: Phase 1 |
+| 007 | [Category Chip & False-Friend Badge](./007-category-chip-false-friend-badge.md)                 | `pending` | #006 ✅, #003 ✅, #002 ✅ | Unblocked — #006 done |
 | 008 | [Word Card (Library Grid) Component](./008-word-card-component.md)                               | `blocked` | #007        |       |
 | 009 | [Library Page — Grid, Tranche Heading & Load-More](./009-library-page-grid.md)                  | `blocked` | #008, #004 ✅ | Home `/` |
 | 010 | [Multi-Key Search + `/` Focus Shortcut](./010-multi-key-search.md)                              | `blocked` | #009        | PRD §10 search |
