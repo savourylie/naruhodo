@@ -1,7 +1,7 @@
 # [TICKET-003] Word Data Model, TS Types & Validation Schema
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #001 ✅
@@ -12,10 +12,10 @@ Define the core data contract for the entire app — the `Word` type — exactly
 This ticket also resolves a taxonomy inconsistency in the source docs: PRD §5's `type` enum is `和語 | 漢語 | 外来語 | 混種語`, but the user-facing classification (§4.2) and the mockup filter chips/card tags use `和語 / 漢語 / 外来語 / 擬音語・擬態語 / 副詞・接続詞`. Because `type` drives both the card chip and the filter row, we widen the enum to the user-facing taxonomy (keeping `混種語` as a fallback value). This decision is intentional and documented in-code.
 
 ## Acceptance Criteria
-- [ ] `lib/types.ts` exports a `Word` interface with all PRD §5 fields: `id`, `word`, `reading`, `type`, `pos`, `meaning_zh_tw`, `meaning_zh_cn`, `note` (string | null), `is_false_friend` (boolean), `example` (`{ ja, reading, zh }`), `freq_rank` (number), `tranche` (number), `audio` (string | null).
-- [ ] `WordType` is a union/enum of `和語 | 漢語 | 外来語 | 擬音語・擬態語 | 副詞・接続詞 | 混種語`, with an in-code comment noting the reconciliation of PRD §5 vs §4.2.
-- [ ] `lib/schema.ts` exports a zod schema mirroring `Word` (reused by the import script in TICKET-023); invalid objects (missing field, bad enum, non-boolean `is_false_friend`) fail validation.
-- [ ] A `categoryMeta` map associates each `WordType` with its display label and design token color (wago→blue, kango→green, gairaigo→orange, onomatopoeia→purple, adverb/混種→neutral).
+- [x] `lib/types.ts` exports a `Word` interface with all PRD §5 fields: `id`, `word`, `reading`, `type`, `pos`, `meaning_zh_tw`, `meaning_zh_cn`, `note` (string | null), `is_false_friend` (boolean), `example` (`{ ja, reading, zh }`), `freq_rank` (number), `tranche` (number), `audio` (string | null).
+- [x] `WordType` is a union/enum of `和語 | 漢語 | 外来語 | 擬音語・擬態語 | 副詞・接続詞 | 混種語`, with an in-code comment noting the reconciliation of PRD §5 vs §4.2.
+- [x] `lib/schema.ts` exports a zod schema mirroring `Word` (reused by the import script in TICKET-023); invalid objects (missing field, bad enum, non-boolean `is_false_friend`) fail validation.
+- [x] A `categoryMeta` map associates each `WordType` with its display label and design token color (wago→blue, kango→green, gairaigo→orange, onomatopoeia→purple, adverb/混種→neutral).
 
 ## Implementation Notes
 - Key files: `lib/types.ts`, `lib/schema.ts`. Add `zod` as a dependency.

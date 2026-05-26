@@ -1,10 +1,10 @@
 # [TICKET-004] Seed Dataset + Data Loader
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #003
+- Requires: #003 ✅
 
 ## Description
 Author the seed word dataset and a typed loader so the UI has real content to render. The PRD's P0 milestone calls for "a clean seed JSON (~40–80 words spanning all categories, including several false friends)" (§9). This content is what makes the first Library and Practice screens meaningful, and it exercises every branch of the data model (false friends, onomatopoeia, all categories, examples).

@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 2     |
+| ✅ Done        | 3     |
 | 🔧 In Progress | 0     |
 | 📋 Pending     | 2     |
-| 🚫 Blocked     | 23    |
+| 🚫 Blocked     | 22    |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -25,8 +25,8 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ---------- | ----- |
 | 001 | [Project Setup — Next.js + TS + Tailwind + Static Export](./001-project-setup.md)               | `done` | —          | Scaffolding |
 | 002 | [Design Tokens, Fonts & Global Styles](./002-design-tokens-fonts.md)                            | `done` | #001 ✅ | Implemented & verified |
-| 003 | [Word Data Model, TS Types & Validation Schema](./003-word-data-model.md)                       | `pending` | #001 ✅ | Core data contract — unblocked |
-| 004 | [Seed Dataset + Data Loader](./004-seed-dataset-loader.md)                                      | `blocked` | #003       | ~40–80 word seed |
+| 003 | [Word Data Model, TS Types & Validation Schema](./003-word-data-model.md)                       | `done` | #001 ✅ | Core data contract — types, zod schema, categoryMeta |
+| 004 | [Seed Dataset + Data Loader](./004-seed-dataset-loader.md)                                      | `pending` | #003 ✅ | ~40–80 word seed — unblocked (#003 done) |
 | 005 | [App Shell & Top Navigation](./005-app-shell-navigation.md)                                     | `pending` | #002 ✅ | Unblocked — #002 done |
 | 006 | [**TEST: Checkpoint 0 — Foundation Scaffold**](./006-test-checkpoint-0-foundation-scaffold.md)  | `blocked` | #004, #005 | Gate: Phase 1 |
 
@@ -34,7 +34,7 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | #   | Ticket                                                                                          | Status    | Depends On  | Notes |
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ----- |
-| 007 | [Category Chip & False-Friend Badge](./007-category-chip-false-friend-badge.md)                 | `blocked` | #006, #003, #002 ✅ | Gate: Phase 1 |
+| 007 | [Category Chip & False-Friend Badge](./007-category-chip-false-friend-badge.md)                 | `blocked` | #006, #003 ✅, #002 ✅ | Gate: Phase 1 |
 | 008 | [Word Card (Library Grid) Component](./008-word-card-component.md)                               | `blocked` | #007        |       |
 | 009 | [Library Page — Grid, Tranche Heading & Load-More](./009-library-page-grid.md)                  | `blocked` | #008, #004  | Home `/` |
 | 010 | [Multi-Key Search + `/` Focus Shortcut](./010-multi-key-search.md)                              | `blocked` | #009        | PRD §10 search |

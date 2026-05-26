@@ -4,7 +4,7 @@
 `blocked`
 
 ## Dependencies
-- Requires: #022 *(gate); real technical deps: #003 (schema), #004 (JSON format)*
+- Requires: #022 *(gate); real technical deps: #003 ✅ (schema), #004 (JSON format)*
 
 ## Description
 Build the data-tooling that lets the seed dataset grow toward the PRD's 1000–2000 word target (§6, P2 §9) without hand-editing JSON by row. A Node/TypeScript CLI ingests an open frequency list, maps it into the `Word` shape, validates every row against the zod schema (TICKET-003), assigns a tranche from `freq_rank`, and writes a clean `words.json`. This turns content expansion into a repeatable, validated pipeline and addresses the PRD's open questions about sourcing and batching (§12).
