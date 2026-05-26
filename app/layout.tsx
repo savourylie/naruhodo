@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Noto_Serif_JP } from 'next/font/google';
 import './globals.css';
+import TopNav from '@/components/nav/TopNav';
 
 // UI / Latin text. Inter is a variable font (no `weight` needed); its latin
 // subset is preloadable.
@@ -35,7 +36,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja" className={`${inter.variable} ${notoSerifJP.variable}`}>
-      <body>{children}</body>
+      <body>
+        <TopNav />
+        {children}
+      </body>
     </html>
   );
 }
