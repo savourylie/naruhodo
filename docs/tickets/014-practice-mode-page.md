@@ -1,10 +1,10 @@
 # [TICKET-014] Practice Mode Page — Deck, Counter & Prev/Next
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #013, #005 ✅
+- Requires: #013 ✅, #005 ✅
 
 ## Description
 Build the full-screen Practice experience that steps a learner through a deck of flip cards one at a time (PRD §4.5). The page presents a single `FlipCard`, a "Back to Library" affordance, a progress counter ("N / total"), an explicit "FLIP CARD" button, and Previous/Next controls to move through the deck. The deck can be scoped by category and/or tranche so the user practices a chosen slice.

@@ -1,7 +1,7 @@
 # [TICKET-013] Flip Card Component (Front / Back + Animation)
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #012 ✅, #007 ✅
@@ -12,10 +12,10 @@ Build the full-size flip card at the heart of Practice Mode. The front shows onl
 This is built before the Practice page (TICKET-014) because the page orchestrates a deck of these. Keep it PRD-faithful lean: the back shows reading + 中文釋義 + example only — NO romaji, NO English gloss, NO JLPT label, NO Again/Good grading (those mockup elements are intentionally excluded).
 
 ## Acceptance Criteria
-- [ ] Front renders the `word` centered in `card-kanji` serif with no furigana by default and a subtle flip affordance; nothing reveals the reading.
-- [ ] Back renders, in vertical rhythm: reading (`japanese-reading`), a horizontal divider, the Chinese meaning, and the example (`example.ja` in serif / `example.zh` in sans, per § Components > Example Sentences); a slot/button placeholder for audio is present (wired in TICKET-019).
-- [ ] False-friend words show the `FalseFriendBadge` and render the `note` in a warning-red callout on the back.
-- [ ] Clicking the card (or its flip button) toggles front/back with a smooth animation; the flip is reversible and has no layout jump.
+- [x] Front renders the `word` centered in `card-kanji` serif with no furigana by default and a subtle flip affordance; nothing reveals the reading.
+- [x] Back renders, in vertical rhythm: reading (`japanese-reading`), a horizontal divider, the Chinese meaning, and the example (`example.ja` in serif / `example.zh` in sans, per § Components > Example Sentences); a slot/button placeholder for audio is present (wired in TICKET-019).
+- [x] False-friend words show the `FalseFriendBadge` and render the `note` in a warning-red callout on the back.
+- [x] Clicking the card (or its flip button) toggles front/back with a smooth animation; the flip is reversible and has no layout jump.
 
 ## Design Reference
 > `docs/design-system/naruhodo_practice_mode_front/screen.png` (front: large 大丈夫, flip affordance), `docs/design-system/naruhodo_practice_mode_back/screen.png` (back: chip, reading, divider, meaning, note callout, example)
