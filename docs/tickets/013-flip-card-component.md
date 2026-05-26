@@ -1,10 +1,10 @@
 # [TICKET-013] Flip Card Component (Front / Back + Animation)
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #012, #007 ✅
+- Requires: #012 ✅, #007 ✅
 
 ## Description
 Build the full-size flip card at the heart of Practice Mode. The front shows only the word表記 in large serif (the "guess the reading" challenge per PRD §4.1) with a flip affordance; the back reveals the answer — reading, then a horizontal divider, then the Chinese meaning, the example sentence, an audio button slot, and (for false friends) the warning note. Clicking the card flips it with a smooth micro-interaction (§ Brand & Style, § Elevation & Depth).

@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 11    |
+| ✅ Done        | 12    |
 | 🔧 In Progress | 0     |
 | 📋 Pending     | 1     |
-| 🚫 Blocked     | 15    |
+| 🚫 Blocked     | 14    |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -39,13 +39,13 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | 009 | [Library Page — Grid, Tranche Heading & Load-More](./009-library-page-grid.md) | `done` | #008 ✅, #004 ✅ | Home `/` grid, tranche heading & load-more |
 | 010 | [Multi-Key Search + `/` Focus Shortcut](./010-multi-key-search.md) | `done` | #009 ✅ | Multi-key search + `/` focus; built & reviewed |
 | 011 | [Category Filter Chips](./011-category-filter-chips.md) | `done` | #009 ✅ | Filter row + AND-composed search; built & reviewed |
-| 012 | [**TEST: Checkpoint 1 — Library & Search**](./012-test-checkpoint-1-library-search.md)          | `pending` | #010 ✅, #011 ✅  | Gate: Phase 2 — unblocked (#011 done) |
+| 012 | [**TEST: Checkpoint 1 — Library & Search**](./012-test-checkpoint-1-library-search.md)          | `done` | #010 ✅, #011 ✅  | Gate: Phase 2 — all ACs verified (Playwright + build) |
 
 ## Phase 3 — Practice Mode
 
 | #   | Ticket                                                                                          | Status    | Depends On  | Notes |
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ----- |
-| 013 | [Flip Card Component (Front / Back + Animation)](./013-flip-card-component.md)                  | `blocked` | #012, #007 ✅ |       |
+| 013 | [Flip Card Component (Front / Back + Animation)](./013-flip-card-component.md)                  | `pending` | #012 ✅, #007 ✅ | Unblocked — #012 done |
 | 014 | [Practice Mode Page — Deck, Counter & Prev/Next](./014-practice-mode-page.md)                   | `blocked` | #013, #005 ✅ | `/practice` |
 | 015 | [Practice Keyboard Controls](./015-practice-keyboard-controls.md)                               | `blocked` | #014        | ←/→/Space/Esc |
 | 016 | [**TEST: Checkpoint 2 — Practice Mode**](./016-test-checkpoint-2-practice-mode.md)              | `blocked` | #014, #015  | Gate: Phase 3 |
