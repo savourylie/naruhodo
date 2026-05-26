@@ -1,7 +1,7 @@
 # [TICKET-007] Category Chip & False-Friend Badge Components
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #006 ✅, #003 ✅, #002 ✅
@@ -12,10 +12,10 @@ Build the two small metadata markers that recur on every card: the **category ch
 The design philosophy reserves warning-red strictly for false friends, so the badge must use the `warning-red` token and nothing else should. Category colors come from `categoryMeta` (TICKET-003) so labels and colors stay consistent across chips and filters.
 
 ## Acceptance Criteria
-- [ ] `CategoryChip` renders a pill for a given `WordType` using the mapped color + `label-caps` typography (e.g. KANGO on muted green, WAGO on muted blue), with the slightly rounded `lg` (0.5rem) corner from § Shapes.
-- [ ] `FalseFriendBadge` renders a warning-red marker (⚠ icon + "FALSE FRIEND"/「注意」 label variant) suitable for a card's top-right corner.
-- [ ] Both components are presentational, accept props, and pull color/label from `categoryMeta` (no hard-coded hex).
-- [ ] Adverb/混種語 fall back to the neutral style without error.
+- [x] `CategoryChip` renders a pill for a given `WordType` using the mapped color + `label-caps` typography (e.g. KANGO on muted green, WAGO on muted blue), with the slightly rounded `lg` (0.5rem) corner from § Shapes.
+- [x] `FalseFriendBadge` renders a warning-red marker (⚠ icon + "FALSE FRIEND"/「注意」 label variant) suitable for a card's top-right corner.
+- [x] Both components are presentational, accept props, and pull color/label from `categoryMeta` (no hard-coded hex).
+- [x] Adverb/混種語 fall back to the neutral style without error.
 
 ## Design Reference
 > `docs/design-system/naruhodo_word_library/screen.png` (chips top-left of cards), `docs/design-system/naruhodo_practice_mode_back/screen.png` (漢語 chip + red "FALSE FRIEND" badge)

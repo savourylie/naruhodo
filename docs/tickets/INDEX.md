@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 6     |
+| ✅ Done        | 7     |
 | 🔧 In Progress | 0     |
 | 📋 Pending     | 1     |
-| 🚫 Blocked     | 20    |
+| 🚫 Blocked     | 19    |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -34,8 +34,8 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | #   | Ticket                                                                                          | Status    | Depends On  | Notes |
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ----- |
-| 007 | [Category Chip & False-Friend Badge](./007-category-chip-false-friend-badge.md)                 | `pending` | #006 ✅, #003 ✅, #002 ✅ | Unblocked — #006 done |
-| 008 | [Word Card (Library Grid) Component](./008-word-card-component.md)                               | `blocked` | #007        |       |
+| 007 | [Category Chip & False-Friend Badge](./007-category-chip-false-friend-badge.md)                 | `done` | #006 ✅, #003 ✅, #002 ✅ | CategoryChip + FalseFriendBadge built |
+| 008 | [Word Card (Library Grid) Component](./008-word-card-component.md)                               | `pending` | #007 ✅      | Unblocked — #007 done |
 | 009 | [Library Page — Grid, Tranche Heading & Load-More](./009-library-page-grid.md)                  | `blocked` | #008, #004 ✅ | Home `/` |
 | 010 | [Multi-Key Search + `/` Focus Shortcut](./010-multi-key-search.md)                              | `blocked` | #009        | PRD §10 search |
 | 011 | [Category Filter Chips](./011-category-filter-chips.md)                                          | `blocked` | #009        |       |
@@ -45,7 +45,7 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | #   | Ticket                                                                                          | Status    | Depends On  | Notes |
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ----- |
-| 013 | [Flip Card Component (Front / Back + Animation)](./013-flip-card-component.md)                  | `blocked` | #012, #007  |       |
+| 013 | [Flip Card Component (Front / Back + Animation)](./013-flip-card-component.md)                  | `blocked` | #012, #007 ✅ |       |
 | 014 | [Practice Mode Page — Deck, Counter & Prev/Next](./014-practice-mode-page.md)                   | `blocked` | #013, #005 ✅ | `/practice` |
 | 015 | [Practice Keyboard Controls](./015-practice-keyboard-controls.md)                               | `blocked` | #014        | ←/→/Space/Esc |
 | 016 | [**TEST: Checkpoint 2 — Practice Mode**](./016-test-checkpoint-2-practice-mode.md)              | `blocked` | #014, #015  | Gate: Phase 3 |

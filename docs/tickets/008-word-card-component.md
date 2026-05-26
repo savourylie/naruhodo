@@ -1,10 +1,10 @@
 # [TICKET-008] Word Card (Library Grid) Component
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #007
+- Requires: #007 ✅
 
 ## Description
 Build the Word Card used in the Library grid — the compact artifact-style card that presents one word at a glance. Per the Word Library mockup: the category chip sits top-left, the false-friend badge (when applicable) top-right, the kanji/kana表記 is centered as the hero element in `card-kanji` serif, and a short meaning sits in italic below. This is the primary browsing unit and is reused conceptually by the grid (TICKET-009).
