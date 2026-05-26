@@ -1,7 +1,7 @@
 # [TICKET-005] App Shell & Top Navigation
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #002 ✅
@@ -12,10 +12,10 @@ Build the global application shell: the top navigation bar and the route structu
 Per the plan's navigation reconciliation, we standardize on this top-nav shell (not the alternate left-sidebar from the Word Library mockup), and we drop the "Review" link since spaced repetition is out of scope (PRD §2 non-goals). The 繁/簡 and furigana toggles are NOT built here — they arrive in Phase 4 and live in the Library header.
 
 ## Acceptance Criteria
-- [ ] A persistent top nav renders on every route: "Naruhodo" wordmark + links to Library (`/`) and Practice (`/practice`).
-- [ ] The link matching the current route shows an active state (underline/weight) consistent with `DESIGN.md`.
-- [ ] Navigating between Library and Practice works client-side with no full reload and no console errors.
-- [ ] The shell is responsive — nav remains usable and legible at mobile width (≤480px).
+- [x] A persistent top nav renders on every route: "Naruhodo" wordmark + links to Library (`/`) and Practice (`/practice`).
+- [x] The link matching the current route shows an active state (underline/weight) consistent with `DESIGN.md`.
+- [x] Navigating between Library and Practice works client-side with no full reload and no console errors.
+- [x] The shell is responsive — nav remains usable and legible at mobile width (≤480px).
 
 ## Design Reference
 > `docs/design-system/naruhodo_search_filters/screen.png` and `docs/design-system/naruhodo_practice_mode_back/screen.png` (top nav: Naruhodo · Library · Practice)

@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 4     |
+| ✅ Done        | 5     |
 | 🔧 In Progress | 0     |
 | 📋 Pending     | 1     |
-| 🚫 Blocked     | 22    |
+| 🚫 Blocked     | 21    |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -27,8 +27,8 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | 002 | [Design Tokens, Fonts & Global Styles](./002-design-tokens-fonts.md)                            | `done` | #001 ✅ | Implemented & verified |
 | 003 | [Word Data Model, TS Types & Validation Schema](./003-word-data-model.md)                       | `done` | #001 ✅ | Core data contract — types, zod schema, categoryMeta |
 | 004 | [Seed Dataset + Data Loader](./004-seed-dataset-loader.md)                                      | `done` | #003 ✅ | 52-entry seed (6 types, 11 false friends) + `lib/data.ts` loader |
-| 005 | [App Shell & Top Navigation](./005-app-shell-navigation.md)                                     | `pending` | #002 ✅ | Unblocked — #002 done |
-| 006 | [**TEST: Checkpoint 0 — Foundation Scaffold**](./006-test-checkpoint-0-foundation-scaffold.md)  | `blocked` | #004 ✅, #005 | Gate: Phase 1 |
+| 005 | [App Shell & Top Navigation](./005-app-shell-navigation.md)                                     | `done` | #002 ✅ | Top nav shell + `/practice` route; verified in browser |
+| 006 | [**TEST: Checkpoint 0 — Foundation Scaffold**](./006-test-checkpoint-0-foundation-scaffold.md)  | `pending` | #004 ✅, #005 ✅ | Unblocked — #005 done (Gate: Phase 1) |
 
 ## Phase 2 — Library & Search
 
@@ -46,7 +46,7 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | #   | Ticket                                                                                          | Status    | Depends On  | Notes |
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------- | ----- |
 | 013 | [Flip Card Component (Front / Back + Animation)](./013-flip-card-component.md)                  | `blocked` | #012, #007  |       |
-| 014 | [Practice Mode Page — Deck, Counter & Prev/Next](./014-practice-mode-page.md)                   | `blocked` | #013, #005  | `/practice` |
+| 014 | [Practice Mode Page — Deck, Counter & Prev/Next](./014-practice-mode-page.md)                   | `blocked` | #013, #005 ✅ | `/practice` |
 | 015 | [Practice Keyboard Controls](./015-practice-keyboard-controls.md)                               | `blocked` | #014        | ←/→/Space/Esc |
 | 016 | [**TEST: Checkpoint 2 — Practice Mode**](./016-test-checkpoint-2-practice-mode.md)              | `blocked` | #014, #015  | Gate: Phase 3 |
 
