@@ -1,10 +1,10 @@
 # [TICKET-010] Multi-Key Search + `/` Focus Shortcut
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #009
+- Requires: #009 ✅
 
 ## Description
 Add the search capability that defines the product's "speed lookup" promise: a single input that matches a word whether the user types the kanji (結構), the kana reading (けっこう), or the Chinese meaning (相當). This is a PRD §10 acceptance test and a core P0 feature (§4.3). Matching is in-memory across the small dataset — no index service needed (§7).

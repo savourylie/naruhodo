@@ -1,7 +1,7 @@
 # [TICKET-009] Library Page — Grid, Tranche Heading & Load-More
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #008 ✅, #004 ✅
@@ -12,10 +12,10 @@ Assemble the Library (home) page: the responsive grid of Word Cards that is the 
 This ticket delivers browsing only — search (TICKET-010) and category filtering (TICKET-011) layer on top next, so structure the page to accept a filtered/queried subset of words rather than always rendering everything.
 
 ## Acceptance Criteria
-- [ ] `/` renders a responsive grid of Word Cards from the seed data: 3 columns on desktop, 2 on tablet, 1 on mobile, within the 1024px container with `gutter-grid` (1.5rem) spacing.
-- [ ] A heading shows the current tranche and word count (e.g. "Tranche 1 · N Essential Words").
-- [ ] An initial page of cards renders with a "Load More" button that reveals additional cards; a "Showing X of Y words" line reflects the current count.
-- [ ] The page is driven by a (currently unfiltered) word list passed into a `WordGrid` so search/filter can supply a subset later, with no console errors.
+- [x] `/` renders a responsive grid of Word Cards from the seed data: 3 columns on desktop, 2 on tablet, 1 on mobile, within the 1024px container with `gutter-grid` (1.5rem) spacing.
+- [x] A heading shows the current tranche and word count (e.g. "Tranche 1 · N Essential Words").
+- [x] An initial page of cards renders with a "Load More" button that reveals additional cards; a "Showing X of Y words" line reflects the current count.
+- [x] The page is driven by a (currently unfiltered) word list passed into a `WordGrid` so search/filter can supply a subset later, with no console errors.
 
 ## Design Reference
 > `docs/design-system/naruhodo_word_library/screen.png` (grid, tranche heading, "Load More from Tranche 1", "Showing 9 of 100 words")

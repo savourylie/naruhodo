@@ -1,10 +1,10 @@
 # [TICKET-011] Category Filter Chips
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #009
+- Requires: #009 ✅
 
 ## Description
 Add the category filter row that lets users narrow the Library to one word type — the classification that is "most informative for Chinese speakers" (PRD §4.2). Per the Word Library mockup it's a horizontal row of chips: "ALL" plus 和語 / 漢語 / 外来語 / 擬音・擬態語 / 副詞, with the active chip emphasized (the mockup shows ALL filled charcoal). The filter composes with search so the two narrow the grid together.
