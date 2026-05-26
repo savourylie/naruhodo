@@ -1,10 +1,10 @@
 # [TICKET-015] Practice Keyboard Controls
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #014
+- Requires: #014 ✅
 
 ## Description
 Add the keyboard navigation that makes Practice Mode fast and Ogden-faithful (PRD §4.6): `←` / `→` move to the previous / next word, `Space` flips the current card, and `Esc` exits back to the Library. These shortcuts are the difference between a clicky demo and a real drilling tool, so they're a focused ticket layered onto the working Practice page.

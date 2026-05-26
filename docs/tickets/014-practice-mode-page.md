@@ -1,7 +1,7 @@
 # [TICKET-014] Practice Mode Page — Deck, Counter & Prev/Next
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #013 ✅, #005 ✅
@@ -12,10 +12,10 @@ Build the full-screen Practice experience that steps a learner through a deck of
 Per the plan's reconciliation, navigation is plain previous/next (PRD §4.6) — not the mockup's SRS-style "Again/Good" grading. Keyboard controls are added in TICKET-015; this ticket wires the on-screen buttons and deck state.
 
 ## Acceptance Criteria
-- [ ] `/practice` shows one `FlipCard` at a time on a focused full-width stage, with "Back to Library" returning to `/`.
-- [ ] A counter shows current position and deck size (e.g. "14 / 200"); Previous/Next move through the deck and the counter updates; ends of the deck are handled gracefully (no overflow).
-- [ ] A "FLIP CARD" button flips the current card; advancing to another card resets it to the front (reading hidden).
-- [ ] The deck can be scoped by category and/or tranche (e.g. via query param or a selector), and "Start Practice" from the Library enters this screen with the current scope.
+- [x] `/practice` shows one `FlipCard` at a time on a focused full-width stage, with "Back to Library" returning to `/`.
+- [x] A counter shows current position and deck size (e.g. "14 / 200"); Previous/Next move through the deck and the counter updates; ends of the deck are handled gracefully (no overflow).
+- [x] A "FLIP CARD" button flips the current card; advancing to another card resets it to the front (reading hidden).
+- [x] The deck can be scoped by category and/or tranche (e.g. via query param or a selector), and "Start Practice" from the Library enters this screen with the current scope.
 
 ## Design Reference
 > `docs/design-system/naruhodo_practice_mode_front/screen.png` ("Back to Library", "Tranche 1 · 14 / 200", FLIP CARD button), `docs/design-system/naruhodo_practice_mode_back/screen.png` (PREVIOUS / NEXT WORD)

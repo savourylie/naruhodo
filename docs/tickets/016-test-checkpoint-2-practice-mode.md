@@ -4,7 +4,7 @@
 `blocked`
 
 ## Dependencies
-- Requires: #014, #015
+- Requires: #014 ✅, #015
 
 ## Description
 This is the Phase 3 gate. It verifies the full Practice Mode loop — entering from the Library with a scoped deck, flipping cards, navigating with both buttons and keyboard, and exiting — works end to end before the Phase 4 experience features (furigana, 繁/簡, TTS, tranches) layer on.
