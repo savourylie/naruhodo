@@ -13,6 +13,10 @@ next-env.d.ts
 # Production
 /dist
 
+# Generated word data (default output of `npm run import-words`; the curated
+# seed lives at data/words.json and is committed by hand)
+/data/words.generated.json
+
 # Environment files
 .env
 .env*.local
