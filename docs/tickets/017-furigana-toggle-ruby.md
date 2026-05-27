@@ -1,7 +1,7 @@
 # [TICKET-017] Furigana Toggle & Ruby Rendering
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #016 ✅
@@ -12,10 +12,10 @@ Add the furigana (振假名) toggle and the `<ruby>` rendering it controls (PRD 
 This is the first Phase 4 feature and introduces the app-wide Settings context that TICKET-018 also uses. The toggle state persists to `localStorage` so the user's preference survives reloads.
 
 ## Acceptance Criteria
-- [ ] A "Show Furigana" toggle renders in the Library header (and applies in Practice Mode); its state is stored in a Settings context and persisted to `localStorage`.
-- [ ] When ON, the word's `reading` renders as `<ruby>` above the `word` on cards and the front of flip cards; when OFF (default), no furigana shows.
-- [ ] Ruby also annotates the Japanese example sentence where applicable, using `ruby-text` typography.
-- [ ] The preference survives a page reload and applies consistently across Library and Practice.
+- [x] A "Show Furigana" toggle renders in the Library header (and applies in Practice Mode); its state is stored in a Settings context and persisted to `localStorage`.
+- [x] When ON, the word's `reading` renders as `<ruby>` above the `word` on cards and the front of flip cards; when OFF (default), no furigana shows.
+- [x] Ruby also annotates the Japanese example sentence where applicable, using `ruby-text` typography.
+- [x] The preference survives a page reload and applies consistently across Library and Practice.
 
 ## Design Reference
 > `docs/design-system/naruhodo_word_library/screen.png` ("Show Furigana" toggle; け っ こ う above 結構), `docs/design-system/naruhodo_design_system/DESIGN.md`
