@@ -1,7 +1,7 @@
 # [TICKET-022] TEST: Checkpoint 3 — Experience Layer (P1)
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #017 ✅, #018 ✅, #019 ✅, #021 ✅
@@ -12,11 +12,11 @@ This is the Phase 4 gate. It verifies the full single-user experience layer — 
 These features share the Settings and Progress contexts and all touch `localStorage`, so cross-feature interactions and persistence are the main risk. Confirm every PRD §10 acceptance criterion that this phase owns (furigana toggle, 繁/簡 switch, TTS `ja-JP`) passes here before moving to data tooling and polish.
 
 ## Acceptance Criteria
-- [ ] Furigana toggle shows/hides ruby on cards, practice fronts, and example sentences; OFF is the default; choice persists across reload (PRD §10).
-- [ ] 繁/簡 toggle switches all Chinese meanings while UI chrome stays Traditional; choice persists (PRD §10).
-- [ ] The audio button reads the word in `ja-JP`, cancels overlapping playback, and degrades gracefully where unsupported (PRD §10).
-- [ ] Selecting a tranche scopes Library + Practice; practicing increments persisted progress; a tranche-complete cue appears; settings and progress survive a reload together.
-- [ ] No console errors; toggles cause no layout shift; `npm run build` static-exports cleanly with all contexts.
+- [x] Furigana toggle shows/hides ruby on cards, practice fronts, and example sentences; OFF is the default; choice persists across reload (PRD §10).
+- [x] 繁/簡 toggle switches all Chinese meanings while UI chrome stays Traditional; choice persists (PRD §10).
+- [x] The audio button reads the word in `ja-JP`, cancels overlapping playback, and degrades gracefully where unsupported (PRD §10).
+- [x] Selecting a tranche scopes Library + Practice; practicing increments persisted progress; a tranche-complete cue appears; settings and progress survive a reload together.
+- [x] No console errors; toggles cause no layout shift; `npm run build` static-exports cleanly with all contexts.
 
 ## Implementation Notes
 - This is a manual test execution ticket — no code changes unless bugs are found during testing.
