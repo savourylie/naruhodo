@@ -4,6 +4,7 @@ import { Fragment, type ReactNode } from 'react';
 
 import CategoryChip from '@/components/cards/CategoryChip';
 import FalseFriendBadge from '@/components/cards/FalseFriendBadge';
+import AudioButton from '@/components/common/AudioButton';
 import Ruby from '@/components/common/Ruby';
 import { meaningFor, type Script } from '@/lib/meaning';
 import type { Word } from '@/lib/types';
@@ -16,7 +17,7 @@ interface FlipCardProps {
    * so the Practice page / keyboard controls (TICKET-014 / 015) can drive the deck.
    */
   flipped: boolean;
-  /** Toggle handler, fired on click / Enter / Space. */
+  /** Toggle handler, fired on click / Enter (and Space via the deck's global shortcut). */
   onFlip: () => void;
   /**
    * Show furigana (ruby) when on. Renders the reading above the front 表記 and over
@@ -76,36 +77,21 @@ function FlipGlyph() {
   );
 }
 
-/** Heroicons v2 `speaker-wave` (MIT) — placeholder icon for the audio slot. */
-function SpeakerIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-6 w-6"
-      aria-hidden="true"
-    >
-      <path d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
-    </svg>
-  );
-}
-
 /**
  * Flip Card — the full-size card at the heart of Practice Mode (TICKET-013).
  *
  * Front shows ONLY the 表記 (PRD §4.1 "guess the reading"); the back reveals the
  * answer — laid out to match docs/design-system/naruhodo_practice_mode_back: a
  * category chip + false-friend badge across the top, then a centered column of
- * reading → audio slot → divider → meaning, then (for false friends) a warning-red
+ * reading → audio button → divider → meaning, then (for false friends) a warning-red
  * note callout, then the example sentence in a left-ruled box. The mockup's romaji,
  * English gloss, JLPT label and Again/Good grading are intentionally excluded.
  *
- * The whole card is a real <button>, so click + Enter/Space flip for free. `flipped`
- * is controlled by the parent. Composes CategoryChip + FalseFriendBadge (TICKET-007).
+ * The card is a `div role="button"` (not a native <button>) so the back face can hold
+ * a real, interactive AudioButton (TICKET-019) — a <button> inside a <button> is invalid
+ * HTML. Click and Enter flip the card; Space flips via the deck's global shortcut
+ * (lib/useKeyboard.ts). `flipped` is controlled by the parent. Composes CategoryChip +
+ * FalseFriendBadge (TICKET-007) and AudioButton (TICKET-019).
  *
  * Flip mechanic: a CSS 3D rotateY on the inner element, faces absolutely positioned
  * with `backface-visibility: hidden`. Because both faces are absolute, the box would
@@ -144,15 +130,11 @@ export default function FlipCard({
         {/* Reading (the "answer") — serif. */}
         <p className="text-japanese-reading text-on-surface">{word.reading}</p>
 
-        {/* Audio slot — a non-interactive placeholder (a real nested <button> would be
-            invalid inside the card button). TICKET-019 promotes this to a control. */}
-        <span
-          role="img"
-          aria-label="Play audio (coming soon)"
-          className="mt-stack-md inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant"
-        >
-          <SpeakerIcon />
-        </span>
+        {/* Audio button (TICKET-019) — speaks the reading via Web Speech (ja-JP). Renders
+            nothing when TTS / a Japanese voice is unavailable. Its click stops propagation
+            so tapping the speaker never flips the card. Valid now that the card is a
+            `div role="button"` rather than a native <button>. */}
+        <AudioButton text={word.reading} className="mt-stack-md" />
 
         {/* Short centered divider. */}
         <hr className="mt-stack-lg w-16 border-t border-outline-variant" />
@@ -192,9 +174,22 @@ export default function FlipCard({
   );
 
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       onClick={onFlip}
+      // Enter activates the card (a role="button" div, unlike a native <button>, does not
+      // self-activate on Enter). Space is intentionally NOT handled here: the deck binds it
+      // globally to flip (lib/useKeyboard.ts), which also supersedes the focused control's
+      // native Space behavior — handling it here too would fight that single source of truth.
+      // The `target === currentTarget` guard ensures Enter only flips when the card ITSELF is
+      // focused — not when it bubbles up from the nested AudioButton (whose Enter must speak).
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && e.key === 'Enter') {
+          e.preventDefault();
+          onFlip();
+        }
+      }}
       aria-pressed={flipped}
       aria-label={
         flipped ? `Hide answer for ${word.word}` : `Reveal reading and meaning for ${word.word}`
@@ -236,14 +231,18 @@ export default function FlipCard({
           </span>
         </div>
 
-        {/* BACK — pre-rotated; the real, readable answer. */}
+        {/* BACK — pre-rotated; the real, readable answer. `inert` while the front shows
+            keeps the back's AudioButton (the only focusable face content) out of the tab
+            order and pointer/AT reach — rotateY + backface-visibility hide it visually but
+            don't remove it from focus. */}
         <div
           aria-hidden={!flipped}
+          inert={!flipped}
           className={`absolute inset-0 flex flex-col [backface-visibility:hidden] [transform:rotateY(180deg)] ${faceSurface}`}
         >
           {backContent}
         </div>
       </div>
-    </button>
+    </div>
   );
 }
