@@ -1,10 +1,10 @@
 # [TICKET-027] TEST: Checkpoint 5 — Final End-to-End
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #026
+- Requires: #026 ✅
 
 ## Description
 This is the final gate for the project. It runs the complete PRD §10 acceptance suite against the production static build and confirms every flow — browsing, multi-key search, category/tranche filtering, card flip and keyboard navigation, furigana and 繁/簡 toggles, TTS, and progress — works end to end with no backend.

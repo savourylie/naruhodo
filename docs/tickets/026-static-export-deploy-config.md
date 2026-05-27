@@ -1,7 +1,7 @@
 # [TICKET-026] Static Export & Deployment Config
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #025 ✅
@@ -10,10 +10,10 @@
 Finalize the build for production static hosting at `naruhodo.munch.love` (PRD §7). Confirm the Next.js static export emits a complete, self-contained `out/` (HTML, fonts, JSON, assets) that runs with no server, add proper document metadata (Traditional-Chinese `<html lang>`, title, description, favicon), and provide a 404 page. This is the last implementation ticket before the final end-to-end checkpoint.
 
 ## Acceptance Criteria
-- [ ] `npm run build` produces a complete static `out/` directory that can be served by any static host (verified locally, e.g. `npx serve out`), with Library and Practice both working from the static build.
-- [ ] Document metadata is set: `<html lang="zh-Hant">`, a meaningful `<title>` and description, and a favicon; Open Graph/title reflect "Naruhodo".
-- [ ] A styled 404 page exists and renders within the app shell.
-- [ ] Asset paths resolve correctly for the intended host (root-domain deploy `naruhodo.munch.love`); fonts and `words.json` load over the static build with no 404s in the network panel.
+- [x] `npm run build` produces a complete static `out/` directory that can be served by any static host (verified locally, e.g. `npx serve out`), with Library and Practice both working from the static build.
+- [x] Document metadata is set: `<html lang="zh-Hant">`, a meaningful `<title>` and description, and a favicon; Open Graph/title reflect "Naruhodo".
+- [x] A styled 404 page exists and renders within the app shell.
+- [x] Asset paths resolve correctly for the intended host (root-domain deploy `naruhodo.munch.love`); fonts and `words.json` load over the static build with no 404s in the network panel.
 
 ## Design Reference
 > `docs/design-system/naruhodo_design_system/DESIGN.md` (404 should match the brand: calm, typography-first)
