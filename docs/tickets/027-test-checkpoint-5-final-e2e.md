@@ -1,7 +1,7 @@
 # [TICKET-027] TEST: Checkpoint 5 — Final End-to-End
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #026 ✅
@@ -12,14 +12,14 @@ This is the final gate for the project. It runs the complete PRD §10 acceptance
 This checkpoint represents "shippable." It verifies not just that features exist but that they cohere into the calm, masterable study tool the PRD describes, on the actual static artifact that will be deployed to `naruhodo.munch.love`. Nothing ships until every criterion passes.
 
 ## Acceptance Criteria (PRD §10)
-- [ ] The seed JSON loads with no errors and all word cards render correctly.
-- [ ] Searching "けっこう", "結構", and "相當" each hits the same 結構 card.
-- [ ] Card fronts hide furigana by default; flipping reveals reading, meaning, example, and the audio button.
-- [ ] `is_false_friend: true` cards show the warning-red marker and the `note`.
-- [ ] The audio button reads the word in `ja-JP`.
-- [ ] `←/→` navigate, `Space` flips, `Esc` exits Practice, and `/` focuses search — all work.
-- [ ] The 繁/簡 toggle correctly switches meaning language; the furigana toggle correctly shows/hides front ruby.
-- [ ] Tranche selection scopes Library + Practice and progress persists; the full flow runs from the static `out/` build (`npx serve out`) with no console errors and is usable on mobile.
+- [x] The seed JSON loads with no errors and all word cards render correctly.
+- [x] Searching "けっこう", "結構", and "相當" each hits the same 結構 card.
+- [x] Card fronts hide furigana by default; flipping reveals reading, meaning, example, and the audio button.
+- [x] `is_false_friend: true` cards show the warning-red marker and the `note`.
+- [x] The audio button reads the word in `ja-JP`.
+- [x] `←/→` navigate, `Space` flips, `Esc` exits Practice, and `/` focuses search — all work.
+- [x] The 繁/簡 toggle correctly switches meaning language; the furigana toggle correctly shows/hides front ruby.
+- [x] Tranche selection scopes Library + Practice and progress persists; the full flow runs from the static `out/` build (`npx serve out`) with no console errors and is usable on mobile.
 
 ## Implementation Notes
 - This is a manual test execution ticket — no code changes unless bugs are found during testing.
