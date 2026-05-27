@@ -2,15 +2,16 @@
 
 import CategoryChip from '@/components/cards/CategoryChip';
 import FalseFriendBadge from '@/components/cards/FalseFriendBadge';
+import Ruby from '@/components/common/Ruby';
 import type { Word } from '@/lib/types';
 
 interface WordCardProps {
   /** The word to present. */
   word: Word;
   /**
-   * Show the reading as furigana above the kanji. Default `false` — the card
-   * front "tests reading" (PRD §4.1). For now this renders a plain reading-line
-   * placeholder; true per-character ruby alignment is TICKET-017.
+   * Show the reading as ruby (furigana) above the kanji. Default `false` — the card
+   * front "tests reading" (PRD §4.1). Whole-word ruby (full reading over full word);
+   * per-kanji mora alignment is deferred (see Ruby).
    */
   showFurigana?: boolean;
   /**
@@ -38,8 +39,8 @@ interface WordCardProps {
  * Composes CategoryChip + FalseFriendBadge (TICKET-007). Elevation is a 1px
  * border that darkens on hover (DESIGN.md § Elevation & Depth: tonal outlines,
  * not shadows) — the width never changes, so there is no layout shift. The card
- * front shows no furigana by default (PRD §4.1); `showFurigana` exposes a
- * reading-line placeholder for now (full ruby is TICKET-017).
+ * front shows no furigana by default (PRD §4.1); `showFurigana` renders the reading
+ * as ruby above the 表記 (TICKET-017).
  */
 export default function WordCard({
   word,
@@ -70,18 +71,11 @@ export default function WordCard({
         <FalseFriendBadge className="absolute right-card-padding-mobile top-card-padding-mobile md:right-card-padding md:top-card-padding" />
       )}
 
-      {/* Furigana placeholder — plain reading line; real ruby is TICKET-017. */}
-      {showFurigana && (
-        <p className="mt-stack-md text-center text-ruby-text text-on-surface-variant">
-          {word.reading}
-        </p>
-      )}
-
-      {/* Hero 表記 — text-card-kanji is responsive 36px (mobile) -> 48px (>=768px). */}
-      <p
-        className={`${showFurigana ? 'mt-stack-sm' : 'mt-stack-lg'} text-center text-card-kanji text-on-surface`}
-      >
-        {word.word}
+      {/* Hero 表記 with optional furigana above it (TICKET-017). Ruby renders the
+          reading in <rt> above the word when the toggle is on, else the bare word;
+          the <p> carries the sizing/centering so the 表記 looks identical either way. */}
+      <p className="mt-stack-lg text-center text-card-kanji text-on-surface">
+        <Ruby base={word.word} reading={word.reading} furigana={showFurigana} />
       </p>
 
       {/* Meaning — italic Inter, secondary colour. */}

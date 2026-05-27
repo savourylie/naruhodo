@@ -10,6 +10,8 @@ interface WordGridProps {
    * whatever list it is given.
    */
   words: Word[];
+  /** When true, each card renders the reading as ruby above the word (TICKET-017). */
+  showFurigana?: boolean;
   /** Extra classes for the grid container (e.g. top spacing from the heading). */
   className?: string;
 }
@@ -21,16 +23,16 @@ interface WordGridProps {
  * (1.5rem) spacing, inside the page's 1024px container.
  *
  * Stateless and presentational: it maps `words` to static (non-interactive)
- * WordCards. The library is browsing-only, so cards are not clickable here
- * (flip / detail is a later ticket).
+ * WordCards, forwarding the `showFurigana` display flag. The library is
+ * browsing-only, so cards are not clickable here (flip / detail is a later ticket).
  */
-export default function WordGrid({ words, className = '' }: WordGridProps) {
+export default function WordGrid({ words, showFurigana = false, className = '' }: WordGridProps) {
   return (
     <div
       className={`grid grid-cols-1 gap-gutter-grid sm:grid-cols-2 lg:grid-cols-3 ${className}`}
     >
       {words.map((word) => (
-        <WordCard key={word.id} word={word} />
+        <WordCard key={word.id} word={word} showFurigana={showFurigana} />
       ))}
     </div>
   );

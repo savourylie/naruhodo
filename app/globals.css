@@ -71,4 +71,22 @@
     font-size: 12px;
     line-height: 1;
   }
+
+  /* Ruby (furigana) rendering — TICKET-017. The <ruby> base keeps whatever text
+     style its wrapper sets (card-kanji / japanese-reading); the <rt> above it uses
+     the ruby-text spec (serif 12px/400). ruby-position is the default but is stated
+     for cross-browser consistency, and the muted colour keeps furigana a quiet
+     annotation (matching the reading-line placeholder it replaces). */
+  ruby {
+    ruby-position: over;
+  }
+
+  rt {
+    @apply font-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1;
+    margin-bottom: 0.1em;
+    color: var(--color-on-surface-variant);
+  }
 }
