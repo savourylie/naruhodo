@@ -1,10 +1,10 @@
 # [TICKET-024] TEST: Checkpoint 4 — Data Tooling
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #023
+- Requires: #023 ✅
 
 ## Description
 This is the Phase 5 gate. It verifies the import/validation pipeline reliably turns a raw frequency list into schema-valid, app-loadable word data — the mechanism that lets content scale safely toward 1000–2000 words.

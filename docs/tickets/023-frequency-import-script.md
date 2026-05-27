@@ -1,7 +1,7 @@
 # [TICKET-023] Frequency-List Import & Validation Script
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #022 ✅ *(gate); real technical deps: #003 ✅ (schema), #004 ✅ (JSON format)*
@@ -12,10 +12,10 @@ Build the data-tooling that lets the seed dataset grow toward the PRD's 1000–2
 This ticket is gated behind the Phase 4 checkpoint for sequencing, but technically depends only on the data model and JSON format — it can be pulled earlier if content work needs to start.
 
 ## Acceptance Criteria
-- [ ] `scripts/import-words.ts` reads an input frequency list (CSV/JSON) and produces `Word[]` JSON conforming to the schema.
-- [ ] Every output row is validated with the zod schema; invalid rows (missing required field, bad `type` enum, duplicate `id`, non-boolean `is_false_friend`) are reported with a clear message and excluded or fail the run.
-- [ ] `tranche` is assigned from `freq_rank` using a configurable batch size (default ~200 per the tranche convention).
-- [ ] The script is runnable via an npm script (e.g. `npm run import-words -- <input>`), is idempotent, and prints a summary (rows in / valid / rejected / per-tranche counts).
+- [x] `scripts/import-words.ts` reads an input frequency list (CSV/JSON) and produces `Word[]` JSON conforming to the schema.
+- [x] Every output row is validated with the zod schema; invalid rows (missing required field, bad `type` enum, duplicate `id`, non-boolean `is_false_friend`) are reported with a clear message and excluded or fail the run.
+- [x] `tranche` is assigned from `freq_rank` using a configurable batch size (default ~200 per the tranche convention).
+- [x] The script is runnable via an npm script (e.g. `npm run import-words -- <input>`), is idempotent, and prints a summary (rows in / valid / rejected / per-tranche counts).
 
 ## Implementation Notes
 - Key files: `scripts/import-words.ts`; add the npm script to `package.json`.
