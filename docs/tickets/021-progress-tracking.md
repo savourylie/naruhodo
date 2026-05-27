@@ -1,7 +1,7 @@
 # [TICKET-021] Progress Tracking & "Batch Complete" Sense
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #020 ✅
@@ -10,10 +10,10 @@
 Give the tranche mechanic its payoff: a sense of progress and the satisfaction of finishing a batch (PRD §6, §9 P1 — "背完一批的成就感"). Track how many words in a tranche the learner has seen/practiced, show an overall progression indicator (e.g. "357 / 850 High-Frequency Words" as in the mockup), and surface a completion cue when a tranche is fully practiced. State is local-only (no accounts, PRD §2) and persisted to `localStorage`.
 
 ## Acceptance Criteria
-- [ ] A `ProgressContext` records per-tranche "practiced" word ids, persisted to `localStorage` (no backend, no account).
-- [ ] Practicing a word in Practice Mode marks it as seen/practiced for its tranche; the count updates.
-- [ ] The progression rail/header shows an overall indicator (e.g. "X / total words") and per-tranche progress; completing a tranche surfaces a calm completion cue.
-- [ ] Progress survives reloads and is reset-able (a clear/reset affordance), with no errors when storage is empty or unavailable.
+- [x] A `ProgressContext` records per-tranche "practiced" word ids, persisted to `localStorage` (no backend, no account).
+- [x] Practicing a word in Practice Mode marks it as seen/practiced for its tranche; the count updates.
+- [x] The progression rail/header shows an overall indicator (e.g. "X / total words") and per-tranche progress; completing a tranche surfaces a calm completion cue.
+- [x] Progress survives reloads and is reset-able (a clear/reset affordance), with no errors when storage is empty or unavailable.
 
 ## Design Reference
 > `docs/design-system/naruhodo_search_filters/screen.png` ("PROGRESSION · 357 / 850 High-Frequency Words", active tranche progress)

@@ -9,10 +9,10 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 20    |
+| ✅ Done        | 21    |
 | 🔧 In Progress | 0     |
 | 📋 Pending     | 1     |
-| 🚫 Blocked     | 6     |
+| 🚫 Blocked     | 5     |
 | ⏸️ Deferred    | 0     |
 
 ---
@@ -58,8 +58,8 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | 018 | [繁 / 簡 Chinese Meaning Toggle](./018-traditional-simplified-toggle.md)                         | `done` | #016 ✅                | 繁/簡 toggle in TopNav; extends SettingsContext; merged to main |
 | 019 | [Web Speech TTS Playback](./019-web-speech-tts.md)                                              | `done` | #016 ✅                | PRD §10 (`ja-JP`) TTS on flip-card back; merged to main |
 | 020 | [Tranche Selection & Progression Rail](./020-tranche-selection-rail.md)                         | `done` | #016 ✅                | Tranche rail + Library/Practice scope; merged to main |
-| 021 | [Progress Tracking & "Batch Complete" Sense](./021-progress-tracking.md)                        | `pending` | #020 ✅ | Unblocked — #020 done |
-| 022 | [**TEST: Checkpoint 3 — Experience Layer (P1)**](./022-test-checkpoint-3-experience-layer.md)   | `blocked` | #017 ✅, #018 ✅, #019 ✅, #021  | Gate: Phase 4 |
+| 021 | [Progress Tracking & "Batch Complete" Sense](./021-progress-tracking.md)                        | `done` | #020 ✅ | Progress tracking + batch-complete cue; built & reviewed |
+| 022 | [**TEST: Checkpoint 3 — Experience Layer (P1)**](./022-test-checkpoint-3-experience-layer.md)   | `pending` | #017 ✅, #018 ✅, #019 ✅, #021 ✅  | Gate: Phase 4 — unblocked (#021 done) |
 
 ## Phase 5 — Data Tooling (P2)
 

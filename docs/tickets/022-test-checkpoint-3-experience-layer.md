@@ -1,10 +1,10 @@
 # [TICKET-022] TEST: Checkpoint 3 — Experience Layer (P1)
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #017 ✅, #018 ✅, #019 ✅, #021
+- Requires: #017 ✅, #018 ✅, #019 ✅, #021 ✅
 
 ## Description
 This is the Phase 4 gate. It verifies the full single-user experience layer — furigana toggle, 繁/簡 toggle, Web Speech TTS, and the tranche mechanic with progress — works together and persists, completing the PRD's P1 milestone.
