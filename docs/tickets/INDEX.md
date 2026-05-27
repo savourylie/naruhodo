@@ -9,9 +9,9 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 
 | Status        | Count |
 | ------------- | ----- |
-| ✅ Done        | 17    |
+| ✅ Done        | 18    |
 | 🔧 In Progress | 0     |
-| 📋 Pending     | 3     |
+| 📋 Pending     | 2     |
 | 🚫 Blocked     | 7     |
 | ⏸️ Deferred    | 0     |
 
@@ -55,11 +55,11 @@ Project: **Naruhodo** — static Japanese high-frequency-word study tool (Next.j
 | #   | Ticket                                                                                          | Status    | Depends On              | Notes |
 | --- | ----------------------------------------------------------------------------------------------- | --------- | ----------------------- | ----- |
 | 017 | [Furigana Toggle & Ruby Rendering](./017-furigana-toggle-ruby.md)                               | `done` | #016 ✅                | Furigana toggle + `<ruby>`; SettingsContext; merged to main |
-| 018 | [繁 / 簡 Chinese Meaning Toggle](./018-traditional-simplified-toggle.md)                         | `pending` | #016 ✅                | PRD §10 · Unblocked (#016 done) |
+| 018 | [繁 / 簡 Chinese Meaning Toggle](./018-traditional-simplified-toggle.md)                         | `done` | #016 ✅                | 繁/簡 toggle in TopNav; extends SettingsContext; merged to main |
 | 019 | [Web Speech TTS Playback](./019-web-speech-tts.md)                                              | `pending` | #016 ✅                | PRD §10 (`ja-JP`) · Unblocked (#016 done) |
 | 020 | [Tranche Selection & Progression Rail](./020-tranche-selection-rail.md)                         | `pending` | #016 ✅                | Unblocked (#016 done) |
 | 021 | [Progress Tracking & "Batch Complete" Sense](./021-progress-tracking.md)                        | `blocked` | #020                    |       |
-| 022 | [**TEST: Checkpoint 3 — Experience Layer (P1)**](./022-test-checkpoint-3-experience-layer.md)   | `blocked` | #017 ✅, #018, #019, #021  | Gate: Phase 4 |
+| 022 | [**TEST: Checkpoint 3 — Experience Layer (P1)**](./022-test-checkpoint-3-experience-layer.md)   | `blocked` | #017 ✅, #018 ✅, #019, #021  | Gate: Phase 4 |
 
 ## Phase 5 — Data Tooling (P2)
 
