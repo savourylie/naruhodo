@@ -29,6 +29,9 @@ yarn-error.log*
 *.tsbuildinfo
 /.playwright-mcp/
 
+# Git worktrees (parallel ticket work)
+.worktrees/
+
 # Editor / OS
 .DS_Store
 .idea/
