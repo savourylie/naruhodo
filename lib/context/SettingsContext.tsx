@@ -18,6 +18,8 @@ export interface Settings {
   showFurigana: boolean;
   /** Which Chinese script meanings are shown in (TICKET-018). Default 'tw' (繁). */
   meaningScript: Script;
+  /** Visual theme. Default light, with a dark paper mode inspired by Ogden. */
+  theme: 'light' | 'dark';
 }
 
 /**
@@ -28,6 +30,7 @@ export interface Settings {
 const DEFAULT_SETTINGS: Settings = {
   showFurigana: false,
   meaningScript: 'tw',
+  theme: 'light',
 };
 
 /** Single namespaced localStorage key holding the whole Settings object as JSON. */
@@ -42,6 +45,8 @@ interface SettingsContextValue {
    * a typed entry point without adding a bespoke method per field.
    */
   setSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
+  /** Flip between light and dark themes. */
+  toggleTheme: () => void;
 }
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
@@ -66,6 +71,10 @@ function readStoredSettings(): Settings {
         parsed.meaningScript === 'tw' || parsed.meaningScript === 'cn'
           ? parsed.meaningScript
           : DEFAULT_SETTINGS.meaningScript,
+      theme:
+        parsed.theme === 'light' || parsed.theme === 'dark'
+          ? parsed.theme
+          : DEFAULT_SETTINGS.theme,
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -106,13 +115,20 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     }
   }, [settings, hydrated]);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme;
+  }, [settings.theme]);
+
   const toggleFurigana = () => setSettings((s) => ({ ...s, showFurigana: !s.showFurigana }));
+
+  const toggleTheme = () =>
+    setSettings((s) => ({ ...s, theme: s.theme === 'dark' ? 'light' : 'dark' }));
 
   const setSetting = <K extends keyof Settings>(key: K, value: Settings[K]) =>
     setSettings((s) => ({ ...s, [key]: value }));
 
   return (
-    <SettingsContext.Provider value={{ settings, toggleFurigana, setSetting }}>
+    <SettingsContext.Provider value={{ settings, toggleFurigana, setSetting, toggleTheme }}>
       {children}
     </SettingsContext.Provider>
   );

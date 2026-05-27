@@ -14,7 +14,7 @@ const links = [
 export default function TopNav() {
   const pathname = usePathname();
   // Read before any early return so the hook order stays stable (Rules of Hooks).
-  const { settings, toggleFurigana } = useSettings();
+  const { settings, toggleFurigana, toggleTheme } = useSettings();
 
   // Practice is a full-screen, minimal-chrome stage (TICKET-014): hide the global
   // nav there so the card dominates and the in-page "Back to Library" is the sole
@@ -87,6 +87,19 @@ export default function TopNav() {
             Show furigana
           </button>
           <ScriptToggle />
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-pressed={settings.theme === 'dark'}
+            className={
+              `${linkBase} ` +
+              (settings.theme === 'dark'
+                ? 'font-semibold text-on-surface underline underline-offset-4'
+                : 'text-on-surface-variant hover:text-on-surface')
+            }
+          >
+            {settings.theme === 'dark' ? 'Dark' : 'Light'}
+          </button>
         </div>
       </nav>
     </header>

@@ -26,6 +26,13 @@ export const exampleSchema = z.object({
   zh: z.string(),
 });
 
+export const synonymSchema = z.object({
+  word: z.string(),
+  reading: z.string().nullable(),
+  meaning_zh_tw: z.string(),
+  meaning_zh_cn: z.string(),
+});
+
 export const wordSchema = z.object({
   id: z.string(),
   word: z.string(),
@@ -37,6 +44,7 @@ export const wordSchema = z.object({
   note: z.string().nullable(),
   is_false_friend: z.boolean(),
   example: exampleSchema,
+  synonyms: synonymSchema.array(),
   freq_rank: z.number().int().nonnegative(),
   tranche: z.number().int().nonnegative(),
   audio: z.string().nullable(),

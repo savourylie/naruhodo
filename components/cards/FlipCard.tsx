@@ -6,6 +6,7 @@ import CategoryChip from '@/components/cards/CategoryChip';
 import FalseFriendBadge from '@/components/cards/FalseFriendBadge';
 import AudioButton from '@/components/common/AudioButton';
 import Ruby from '@/components/common/Ruby';
+import SynonymChips from '@/components/common/SynonymChips';
 import { meaningFor, type Script } from '@/lib/meaning';
 import type { Word } from '@/lib/types';
 
@@ -170,6 +171,12 @@ export default function FlipCard({
           {word.example.zh}
         </p>
       </div>
+
+      <SynonymChips
+        synonyms={word.synonyms}
+        script={script}
+        className="mt-stack-lg"
+      />
     </>
   );
 

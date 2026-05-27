@@ -4,8 +4,8 @@
  *
  * Validates every entry against the Word zod schema AND asserts the ticket's
  * acceptance-criteria counts (all WordTypes present, ≥3 false friends with a
- * ⚠️ note, several onomatopoeia, unique ids, complete fields, audio null, the
- * canonical 結構 row present). Prints a summary and exits non-zero on any
+ * ⚠️ note, several onomatopoeia, synonyms, unique ids, complete fields, audio
+ * null, the canonical 結構 row present). Prints a summary and exits non-zero on any
  * failure so it can gate CI / the Phase-0 checkpoint.
  *
  * Relative imports only — tsx doesn't resolve the @/ alias (mirrors
@@ -18,6 +18,7 @@ import type { Word } from '../lib/types';
 import rawWords from '../data/words.json';
 
 const ONOMATOPOEIA: Word['type'] = '擬音語・擬態語';
+const MIN_WORD_COUNT = 850;
 
 const errors: string[] = [];
 const fail = (msg: string) => errors.push(msg);
@@ -35,9 +36,11 @@ if (!parsed.success) {
 // the count checks still run and report alongside any schema failures.
 const data: Word[] = parsed.success ? parsed.data : (rawWords as unknown as Word[]);
 
-// 2) Total count band (~40–80; PRD §9).
-if (data.length < 40 || data.length > 80) {
-  fail(`expected 40–80 entries, got ${data.length}`);
+// 2) Content scale. This gate moves with the product: MVP used 40–80 entries,
+// but the Ogden-parity work should never regress below the first 100-word
+// content tranche while the full 850-word catalog is being curated.
+if (data.length < MIN_WORD_COUNT) {
+  fail(`expected at least ${MIN_WORD_COUNT} entries, got ${data.length}`);
 }
 
 // 3) Every WordType represented (all 6, incl. 混種語 — chosen scope).
@@ -72,10 +75,30 @@ if (onomatopoeia.length < 3) {
 for (const w of data) {
   if (!w.meaning_zh_tw) fail(`${w.id}: empty meaning_zh_tw`);
   if (!w.meaning_zh_cn) fail(`${w.id}: empty meaning_zh_cn`);
+  if (w.meaning_zh_tw.includes('相關概念') || w.meaning_zh_cn.includes('相关概念')) {
+    fail(`${w.id}: placeholder meaning must be replaced`);
+  }
   if (!w.pos) fail(`${w.id}: empty pos`);
   if (!w.example?.ja || !w.example?.reading || !w.example?.zh) {
     fail(`${w.id}: incomplete example`);
   }
+  if (!Array.isArray(w.synonyms) || w.synonyms.length < 1) {
+    fail(`${w.id}: expected at least one synonym / near-equivalent`);
+  }
+  w.synonyms.forEach((synonym, i) => {
+    if (!synonym.word) fail(`${w.id}.synonyms[${i}]: empty word`);
+    if (synonym.word === `${w.word}のこと`) {
+      fail(`${w.id}.synonyms[${i}]: generated fallback synonym must be replaced`);
+    }
+    if (!synonym.meaning_zh_tw) fail(`${w.id}.synonyms[${i}]: empty meaning_zh_tw`);
+    if (!synonym.meaning_zh_cn) fail(`${w.id}.synonyms[${i}]: empty meaning_zh_cn`);
+    if (
+      synonym.meaning_zh_tw.includes('相關概念') ||
+      synonym.meaning_zh_cn.includes('相关概念')
+    ) {
+      fail(`${w.id}.synonyms[${i}]: placeholder meaning must be replaced`);
+    }
+  });
   if (w.audio !== null) fail(`${w.id}: audio must be null (got ${JSON.stringify(w.audio)})`);
 }
 
@@ -93,6 +116,7 @@ console.log(`entries:        ${data.length}`);
 console.log(`categories:     ${present.size}/${WORD_TYPES.length} present (${WORD_TYPES.filter((t) => present.has(t)).join(' ')})`);
 console.log(`false friends:  ${falseFriends.length}`);
 console.log(`onomatopoeia:   ${onomatopoeia.length}`);
+console.log(`synonyms:       ${data.reduce((sum, w) => sum + w.synonyms.length, 0)}`);
 console.log(`unique ids:     ${new Set(ids).size === ids.length ? 'yes' : 'NO'}`);
 
 if (errors.length) {

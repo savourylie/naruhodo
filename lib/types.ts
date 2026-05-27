@@ -42,6 +42,22 @@ export interface WordExample {
 }
 
 /**
+ * A close synonym or near-equivalent shown on word cards and practice answers.
+ * Meanings are script-specific for the same reason `Word` meanings are: the app
+ * never auto-converts Chinese text at runtime.
+ */
+export interface WordSynonym {
+  /** Japanese surface form. */
+  word: string;
+  /** Kana reading, or null when the surface is already kana / not yet curated. */
+  reading: string | null;
+  /** Traditional-Chinese short gloss. */
+  meaning_zh_tw: string;
+  /** Simplified-Chinese short gloss. */
+  meaning_zh_cn: string;
+}
+
+/**
  * A single dictionary entry. One `Word` === one JSON object in the seed data
  * and the import pipeline. Mirrors PRD §5 exactly.
  */
@@ -66,6 +82,8 @@ export interface Word {
   is_false_friend: boolean;
   /** Context example. */
   example: WordExample;
+  /** Close synonyms / near-equivalents for cross-linking and recall. */
+  synonyms: WordSynonym[];
   /** Frequency rank — drives ordering and tranche assignment. */
   freq_rank: number;
   /** Batch number (1, 2, 3…) for the "finish a batch" progression. */
@@ -129,6 +147,10 @@ export interface TrancheLevel {
  */
 export const trancheLevels: Record<number, TrancheLevel> = {
   1: { level: 'Foundations' },
+  2: { level: 'Daily Life' },
+  3: { level: 'People & Society' },
+  4: { level: 'Ideas & Feelings' },
+  5: { level: 'Advanced Links' },
 };
 
 /**

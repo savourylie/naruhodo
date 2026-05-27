@@ -14,9 +14,9 @@
  *
  * Design notes:
  *  - Fields a raw frequency list won't carry (meaning_zh_tw/cn, note,
- *    is_false_friend, example) are filled with SAFE PLACEHOLDERS (empty strings,
- *    null, false) so the output still validates, and the summary reports how
- *    many rows need manual curation. False friends + onomatopoeia stay
+ *    is_false_friend, example, synonyms) are filled with SAFE PLACEHOLDERS
+ *    (empty strings, null, false, []) so the output still validates, and the
+ *    summary reports how many rows need manual curation. False friends + onomatopoeia stay
  *    hand-curated per PRD §6 — this script never invents them.
  *  - The input format is pluggable (CSV / JSON, auto-detected by extension or
  *    forced with --format) so the open source list (PRD §12, TBD) can be
@@ -69,8 +69,11 @@ Options:
 
 Source columns (CSV header / JSON keys): word, reading, type, freq_rank are
 read from the list; pos is optional. meaning_zh_tw, meaning_zh_cn, note,
-is_false_friend, example.{ja,reading,zh}, audio are placeholders for manual
-curation if absent. 'rank'/'frequency' alias freq_rank; 'category' aliases type.
+is_false_friend, example.{ja,reading,zh}, synonyms, audio are placeholders for
+manual curation if absent. 'rank'/'frequency' alias freq_rank; 'category'
+aliases type. CSV synonyms can be a comma/semicolon/pipe-separated word list;
+JSON synonyms can be an array of strings or { word, reading, meaning_zh_tw,
+meaning_zh_cn } objects.
 `.trimStart();
 
 // ---------------------------------------------------------------------------
@@ -305,6 +308,44 @@ function coerceBoolean(raw: unknown): unknown {
   return raw; // leave invalid → schema reports it
 }
 
+function parseSynonyms(raw: unknown): unknown {
+  if (raw === undefined || raw === null || raw === '') return [];
+  if (Array.isArray(raw)) {
+    return raw
+      .map((item) => {
+        if (typeof item === 'string') {
+          const word = item.trim();
+          return word
+            ? { word, reading: null, meaning_zh_tw: '', meaning_zh_cn: '' }
+            : null;
+        }
+        if (item && typeof item === 'object') {
+          const obj = item as Record<string, unknown>;
+          const word = typeof obj.word === 'string' ? obj.word.trim() : '';
+          if (!word) return null;
+          return {
+            word,
+            reading: typeof obj.reading === 'string' && obj.reading.trim() ? obj.reading.trim() : null,
+            meaning_zh_tw:
+              typeof obj.meaning_zh_tw === 'string' ? obj.meaning_zh_tw.trim() : '',
+            meaning_zh_cn:
+              typeof obj.meaning_zh_cn === 'string' ? obj.meaning_zh_cn.trim() : '',
+          };
+        }
+        return item;
+      })
+      .filter(Boolean);
+  }
+
+  const text = String(raw).trim();
+  if (!text) return [];
+  return text
+    .split(/[、,;|]/)
+    .map((word) => word.trim())
+    .filter(Boolean)
+    .map((word) => ({ word, reading: null, meaning_zh_tw: '', meaning_zh_cn: '' }));
+}
+
 /** Tranche from a 1-indexed freq_rank: 1..N→1, N+1..2N→2, … (clamped ≥1). */
 function trancheFor(freqRank: number, batchSize: number): number {
   return Math.max(1, Math.floor((freqRank - 1) / batchSize) + 1);
@@ -340,6 +381,7 @@ function buildCandidate(rec: RawRecord, batchSize: number): unknown {
       reading: exGet('reading', 'example_reading'),
       zh: exGet('zh', 'example_zh'),
     },
+    synonyms: parseSynonyms(rec['synonyms'] ?? rec['related_words'] ?? rec['near_synonyms']),
     // freq_rank may be undefined when unparseable; passed through so the schema
     // emits a clear "expected number" message rather than us guessing a value.
     freq_rank: freqRank,
@@ -399,7 +441,13 @@ function main(): void {
   for (const w of valid) perTranche.set(w.tranche, (perTranche.get(w.tranche) ?? 0) + 1);
 
   // Rows that still need human curation (placeholders survived).
-  const needsCuration = valid.filter((w) => w.meaning_zh_tw === '' || w.example.ja === '').length;
+  const needsCuration = valid.filter(
+    (w) =>
+      w.meaning_zh_tw === '' ||
+      w.example.ja === '' ||
+      w.synonyms.length === 0 ||
+      w.synonyms.some((s) => s.meaning_zh_tw === '' || s.meaning_zh_cn === ''),
+  ).length;
 
   // --- Summary ---
   const fmt = detectFormat(opts);

@@ -15,9 +15,9 @@ import { computeProgress } from '@/lib/progress';
 import { searchWords } from '@/lib/search';
 import type { WordType } from '@/lib/types';
 
-// Cards revealed per page: start at 9 (a 3x3 block on desktop) and grow by 9 on
-// each "Load More" — matches the "Showing 9 of N" Word Library mockup.
-const PAGE_SIZE = 9;
+// Cards revealed per page: enough to make a tranche feel browsable once the
+// dataset grows beyond the seed, without dumping hundreds of entries at once.
+const PAGE_SIZE = 24;
 
 /**
  * Library (home) page — the app's primary surface (TICKET-009). Renders one

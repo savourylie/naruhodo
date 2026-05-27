@@ -3,6 +3,7 @@
 import CategoryChip from '@/components/cards/CategoryChip';
 import FalseFriendBadge from '@/components/cards/FalseFriendBadge';
 import Ruby from '@/components/common/Ruby';
+import SynonymChips from '@/components/common/SynonymChips';
 import { meaningFor, type Script } from '@/lib/meaning';
 import type { Word } from '@/lib/types';
 
@@ -32,10 +33,9 @@ interface WordCardProps {
 }
 
 /**
- * Word Card — the compact artifact-style card used in the Library grid
- * (TICKET-008). Presents one word at a glance: category chip (top-left),
- * false-friend badge (top-right, when applicable), the 表記 centered as the
- * hero in `card-kanji` serif, and a short italic meaning below.
+ * Word Card — the artifact-style card used in the Library grid. Presents one
+ * word as a compact learning entry: metadata, 表記, reading, meaning, example,
+ * and synonym chips.
  *
  * Composes CategoryChip + FalseFriendBadge (TICKET-007). Elevation is a 1px
  * border that darkens on hover (DESIGN.md § Elevation & Depth: tonal outlines,
@@ -78,14 +78,33 @@ export default function WordCard({
       {/* Hero 表記 with optional furigana above it (TICKET-017). Ruby renders the
           reading in <rt> above the word when the toggle is on, else the bare word;
           the <p> carries the sizing/centering so the 表記 looks identical either way. */}
-      <p className="mt-stack-lg text-center text-card-kanji text-on-surface">
+      <p className="mt-stack-md text-center text-card-kanji text-on-surface">
         <Ruby base={word.word} reading={word.reading} furigana={showFurigana} />
       </p>
 
-      {/* Meaning — italic Inter, secondary colour. */}
-      <p className="mt-stack-md text-center text-body-md italic text-on-surface-variant">
+      <p className="mt-stack-sm text-center font-serif text-body-md text-on-surface-variant">
+        {word.reading} · {word.pos}
+      </p>
+
+      <p className="mt-stack-md text-center text-body-lg font-semibold text-on-surface">
         {meaning}
       </p>
+
+      <div className="mt-stack-md border-l-4 border-outline-variant pl-stack-md text-left">
+        <p className="font-serif text-body-md text-on-surface">{word.example.ja}</p>
+        <p className="mt-1 text-body-md text-on-surface-variant">{word.example.zh}</p>
+      </div>
+
+      {word.is_false_friend && word.note && (
+        <p className="mt-stack-md text-body-md text-warning-red">{word.note}</p>
+      )}
+
+      <SynonymChips
+        synonyms={word.synonyms}
+        script={script}
+        compact
+        className="mt-stack-md"
+      />
     </>
   );
 

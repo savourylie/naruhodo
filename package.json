@@ -9,9 +9,14 @@
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "validate:schema": "npx -y tsx scripts/validate-schema.ts",
-    "validate:data": "npx -y tsx scripts/validate-data.ts",
-    "import-words": "npx -y tsx scripts/import-words.ts"
+    "validate:schema": "sucrase-node scripts/validate-schema.ts",
+    "validate:data": "sucrase-node scripts/validate-data.ts",
+    "import-words": "sucrase-node scripts/import-words.ts",
+    "import-wiktionary-basic": "sucrase-node scripts/import-wiktionary-basic.ts",
+    "import-wiktionary-jlpt": "sucrase-node scripts/import-wiktionary-jlpt.ts",
+    "import-wiktionary-frequency": "sucrase-node scripts/import-wiktionary-frequency.ts",
+    "build-curation-queue": "sucrase-node scripts/build-curation-queue.ts",
+    "promote:queue-drafts": "sucrase-node scripts/promote-queue-drafts.ts"
   },
   "dependencies": {
     "next": "16.2.6",

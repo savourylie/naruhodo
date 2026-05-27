@@ -17,6 +17,19 @@
     --color-onomatopoeia-purple: #7e57c2; /* 擬音語・擬態語 */
   }
 
+  :root[data-theme='dark'] {
+    --color-paper: #12100e;
+    --color-on-surface: #f5efe0;
+    --color-on-surface-variant: #c8bdad;
+    --color-surface-muted: #332d27;
+    --color-outline-variant: #5c5048;
+    --color-warning-red: #f87171;
+    --color-wago-blue: #7fb3d5;
+    --color-kango-green: #75c69b;
+    --color-gairaigo-orange: #f6ad55;
+    --color-onomatopoeia-purple: #b99cf0;
+  }
+
   html {
     /* Inter is the document-wide default; serif is opt-in for Japanese. The
        --font-inter var comes from the next/font className on <html>. */

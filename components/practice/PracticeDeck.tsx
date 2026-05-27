@@ -8,6 +8,7 @@ import FlipCard from '@/components/cards/FlipCard';
 import { useProgress } from '@/lib/context/ProgressContext';
 import { useSettings } from '@/lib/context/SettingsContext';
 import { getWords } from '@/lib/data';
+import { cancel, speak, useSpeechAvailable } from '@/lib/tts';
 import { WORD_TYPES, categoryMeta, type Word, type WordType } from '@/lib/types';
 import { useKeyboard } from '@/lib/useKeyboard';
 
@@ -103,11 +104,14 @@ interface DeckRunnerProps {
  */
 function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
   const router = useRouter();
+  const [orderedDeck, setOrderedDeck] = useState(deck);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [autoSpeak, setAutoSpeak] = useState(false);
   // Furigana preference set in the Library (TopNav) applies here too — same context.
   const { settings } = useSettings();
-  const count = deck.length;
+  const speechAvailable = useSpeechAvailable();
+  const count = orderedDeck.length;
 
   // Practice progress (TICKET-021). "Practiced" = viewed: mark the current card seen
   // whenever it becomes current — the first card on mount (you saw it) and after every
@@ -116,10 +120,16 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
   // empty deck via the null guard. Mark-on-view (not on-flip) matches AC2 "seen/
   // practiced" and needs no change to FlipCard's controlled flip contract.
   const { markPracticed } = useProgress();
-  const currentId = count > 0 ? deck[index].id : null;
+  const currentId = count > 0 ? orderedDeck[index].id : null;
   useEffect(() => {
     if (currentId !== null) markPracticed(currentId);
   }, [currentId, markPracticed]);
+
+  useEffect(() => {
+    if (!autoSpeak || !speechAvailable || count === 0) return;
+    speak(orderedDeck[index].reading);
+    return () => cancel();
+  }, [autoSpeak, count, index, orderedDeck, speechAvailable]);
 
   // Defined above the empty-state early return so the keyboard hook below can be
   // called UNCONDITIONALLY (Rules of Hooks). These touch only index/count/setters —
@@ -140,6 +150,18 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
       setIndex((i) => i + 1);
       setFlipped(false);
     }
+  };
+  const shuffleDeck = () => {
+    setOrderedDeck((currentDeck) => {
+      const next = [...currentDeck];
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [next[i], next[j]] = [next[j], next[i]];
+      }
+      return next;
+    });
+    setIndex(0);
+    setFlipped(false);
   };
 
   // Deck keyboard controls (TICKET-015). ' ' is Space. Bound only while this deck is
@@ -185,7 +207,7 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
     );
   }
 
-  const current = deck[index];
+  const current = orderedDeck[index];
   const atStart = index === 0;
   const atEnd = index === count - 1;
 
@@ -199,7 +221,7 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
   return (
     <main className="flex min-h-[100svh] flex-col">
       {/* Minimal chrome: exit (left); scope label + position counter (right). */}
-      <header className="flex items-start justify-between px-stack-md md:px-margin-page py-stack-lg">
+      <header className="flex flex-wrap items-start justify-between gap-stack-md px-stack-md md:px-margin-page py-stack-lg">
         {backLink}
         <div className="flex flex-col items-end">
           <span className="text-label-caps text-on-surface-variant">{scopeLabel}</span>
@@ -207,6 +229,32 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
           <p aria-live="polite" className="text-body-md text-on-surface-variant">
             <span className="text-headline-lg text-on-surface">{index + 1}</span> / {count}
           </p>
+        </div>
+        <div className="flex basis-full flex-wrap justify-end gap-stack-sm">
+          <button
+            type="button"
+            onClick={() => setAutoSpeak((value) => !value)}
+            disabled={!speechAvailable}
+            aria-pressed={autoSpeak}
+            className={
+              'rounded-full border px-stack-md py-stack-sm text-label-caps transition-colors ' +
+              'motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 ' +
+              'focus-visible:ring-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-paper ' +
+              'disabled:pointer-events-none disabled:opacity-40 ' +
+              (autoSpeak
+                ? 'border-on-surface bg-on-surface text-paper'
+                : 'border-surface-muted text-on-surface-variant hover:border-outline-variant hover:text-on-surface')
+            }
+          >
+            Auto audio
+          </button>
+          <button
+            type="button"
+            onClick={shuffleDeck}
+            className="rounded-full border border-surface-muted px-stack-md py-stack-sm text-label-caps text-on-surface-variant transition-colors motion-reduce:transition-none hover:border-outline-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+          >
+            Shuffle
+          </button>
         </div>
       </header>
 

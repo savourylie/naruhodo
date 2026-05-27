@@ -23,6 +23,14 @@ const validWord = {
     reading: 'コーヒーはけっこうです。',
     zh: '咖啡就不用了。',
   },
+  synonyms: [
+    {
+      word: 'かなり',
+      reading: 'かなり',
+      meaning_zh_tw: '相當',
+      meaning_zh_cn: '相当',
+    },
+  ],
   freq_rank: 510,
   tranche: 1,
   audio: null,
@@ -40,6 +48,7 @@ const invalidWord = {
   note: null,
   is_false_friend: 'yes',
   example: { ja: 'これは間違いです。', reading: 'これはまちがいです。', zh: '這是錯的。' },
+  synonyms: [],
   freq_rank: 9999,
   tranche: 1,
   audio: null,
