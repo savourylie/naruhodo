@@ -1,7 +1,7 @@
 # [TICKET-024] TEST: Checkpoint 4 — Data Tooling
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #023 ✅
@@ -12,10 +12,10 @@ This is the Phase 5 gate. It verifies the import/validation pipeline reliably tu
 The risk this guards is silent data corruption: a pipeline that emits subtly malformed JSON would break the app far downstream. Confirm validation actually rejects bad input and that good output round-trips into the running app before moving to final polish and deploy.
 
 ## Acceptance Criteria
-- [ ] Running the import on a valid sample list produces JSON that validates against the zod schema and loads in the app via `lib/data.ts` with no errors.
-- [ ] Deliberately malformed rows (missing field, invalid `type`, duplicate `id`) are detected and reported; they do not silently enter the output.
-- [ ] Tranche assignment in the output matches the configured batch size and `freq_rank` ordering.
-- [ ] The run prints an accurate summary (in / valid / rejected / per-tranche counts) and is idempotent across repeated runs.
+- [x] Running the import on a valid sample list produces JSON that validates against the zod schema and loads in the app via `lib/data.ts` with no errors.
+- [x] Deliberately malformed rows (missing field, invalid `type`, duplicate `id`) are detected and reported; they do not silently enter the output.
+- [x] Tranche assignment in the output matches the configured batch size and `freq_rank` ordering.
+- [x] The run prints an accurate summary (in / valid / rejected / per-tranche counts) and is idempotent across repeated runs.
 
 ## Implementation Notes
 - This is a manual test execution ticket — no code changes unless bugs are found during testing.

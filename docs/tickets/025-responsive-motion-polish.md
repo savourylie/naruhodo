@@ -1,10 +1,10 @@
 # [TICKET-025] Responsive & Motion Polish
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #024
+- Requires: #024 ✅
 
 ## Description
 Polish the experience to the design system's standard: mobile-first responsiveness, a smooth card-flip micro-interaction, calm focus/hover states, and motion that respects user preferences. The PRD calls for a mobile-first layout with fluid card-flip animation (§8), and `DESIGN.md` specifies near-imperceptible tactile feedback and crisp 2px focus borders (§ Elevation & Depth). This is the pass that makes the app feel like the "premium physical flashcard set" the brand promises.
