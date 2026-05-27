@@ -1,10 +1,11 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams, type ReadonlyURLSearchParams } from 'next/navigation';
 
 import FlipCard from '@/components/cards/FlipCard';
+import { useProgress } from '@/lib/context/ProgressContext';
 import { useSettings } from '@/lib/context/SettingsContext';
 import { getWords } from '@/lib/data';
 import { WORD_TYPES, categoryMeta, type Word, type WordType } from '@/lib/types';
@@ -107,6 +108,18 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
   // Furigana preference set in the Library (TopNav) applies here too — same context.
   const { settings } = useSettings();
   const count = deck.length;
+
+  // Practice progress (TICKET-021). "Practiced" = viewed: mark the current card seen
+  // whenever it becomes current — the first card on mount (you saw it) and after every
+  // Prev/Next step. Declared above the empty-state early return so the hook is called
+  // unconditionally (Rules of Hooks), like useKeyboard below; the body no-ops for an
+  // empty deck via the null guard. Mark-on-view (not on-flip) matches AC2 "seen/
+  // practiced" and needs no change to FlipCard's controlled flip contract.
+  const { markPracticed } = useProgress();
+  const currentId = count > 0 ? deck[index].id : null;
+  useEffect(() => {
+    if (currentId !== null) markPracticed(currentId);
+  }, [currentId, markPracticed]);
 
   // Defined above the empty-state early return so the keyboard hook below can be
   // called UNCONDITIONALLY (Rules of Hooks). These touch only index/count/setters —

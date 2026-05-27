@@ -1,5 +1,7 @@
 'use client';
 
+import ProgressSummary from '@/components/library/ProgressSummary';
+import type { TrancheProgress } from '@/lib/progress';
 import type { TrancheSummary } from '@/lib/types';
 
 interface TrancheRailProps {
@@ -12,6 +14,19 @@ interface TrancheRailProps {
   active: number;
   /** Called with the chosen tranche number. */
   onChange: (tranche: number) => void;
+  /**
+   * Per-tranche progress (TICKET-021), keyed by tranche number — drives the slim meter
+   * under each row/chip. Optional, so the rail still renders without progress wiring.
+   */
+  progressByTranche?: Map<number, TrancheProgress>;
+  /**
+   * Overall practiced/total for the ProgressSummary at the top of the DESKTOP rail
+   * (TICKET-021). Consumed only by <TrancheRail>; <TrancheSelect> ignores it (mobile gets
+   * its own ProgressSummary from the page). Pair with `onReset`.
+   */
+  overall?: { practiced: number; total: number };
+  /** Reset handler for the rail's ProgressSummary (desktop only). */
+  onReset?: () => void;
   /** Extra classes for the wrapper (e.g. top spacing on mobile). */
   className?: string;
 }
@@ -31,13 +46,19 @@ const itemInactive =
   'border-surface-muted bg-paper text-on-surface-variant ' +
   'hover:border-outline-variant hover:text-on-surface';
 
-/** Two-line label shared by the rail (vertical) and the mobile chips. */
+/**
+ * Label shared by the rail (vertical) and the mobile chips: the tranche name, its
+ * freq_rank range + level, and — once progress wiring is supplied (TICKET-021) — a slim
+ * practiced/total meter.
+ */
 function TrancheLabel({
   summary,
   isActive,
+  progress,
 }: {
   summary: TrancheSummary;
   isActive: boolean;
+  progress?: TrancheProgress;
 }) {
   return (
     <>
@@ -51,7 +72,48 @@ function TrancheLabel({
       >
         {summary.rangeStart}–{summary.rangeEnd} · {summary.level}
       </span>
+      {progress && <TrancheProgressMeter progress={progress} isActive={isActive} />}
     </>
+  );
+}
+
+/**
+ * Slim per-tranche progress meter (TICKET-021) — a thin bar plus a "{p} / {total}" or
+ * "✓ Complete" line beneath a rail row / mobile chip. The bar is decorative (aria-hidden);
+ * the textual count is the accessible source. Track / fill / text colours invert on the
+ * active (charcoal) row so the meter stays legible on both fills, and stay monochrome —
+ * TICKET-020 reserves warning-red for false friends. Every element is a <span> because
+ * the meter renders inside a <button>, which permits only phrasing content.
+ */
+function TrancheProgressMeter({
+  progress,
+  isActive,
+}: {
+  progress: TrancheProgress;
+  isActive: boolean;
+}) {
+  // Guarded so an empty tranche (total 0) yields 0% rather than NaN%.
+  const pct =
+    progress.total > 0 ? Math.round((progress.practiced / progress.total) * 100) : 0;
+  const track = isActive ? 'bg-on-surface-variant' : 'bg-surface-muted';
+  const fill = isActive ? 'bg-paper' : 'bg-on-surface';
+  const text = isActive ? 'text-paper' : 'text-on-surface-variant';
+
+  return (
+    <span className="mt-stack-sm block">
+      <span
+        aria-hidden="true"
+        className={`block h-1 w-full overflow-hidden rounded-full ${track}`}
+      >
+        <span
+          className={`block h-full rounded-full ${fill}`}
+          style={{ width: `${pct}%` }}
+        />
+      </span>
+      <span className={`mt-stack-sm block text-label-caps ${text}`}>
+        {progress.complete ? '✓ Complete' : `${progress.practiced} / ${progress.total}`}
+      </span>
+    </span>
   );
 }
 
@@ -71,6 +133,9 @@ export default function TrancheRail({
   tranches,
   active,
   onChange,
+  progressByTranche,
+  overall,
+  onReset,
   className = '',
 }: TrancheRailProps) {
   return (
@@ -78,6 +143,13 @@ export default function TrancheRail({
       aria-label="Select tranche"
       className={`hidden lg:block lg:w-56 lg:shrink-0 ${className}`}
     >
+      {overall && onReset && (
+        <ProgressSummary
+          overall={overall}
+          onReset={onReset}
+          className="mb-stack-lg"
+        />
+      )}
       <p className="mb-stack-md text-label-caps text-on-surface-variant">
         Tranches
       </p>
@@ -96,7 +168,11 @@ export default function TrancheRail({
                   `${focusRing} ${isActive ? itemActive : itemInactive}`
                 }
               >
-                <TrancheLabel summary={t} isActive={isActive} />
+                <TrancheLabel
+                  summary={t}
+                  isActive={isActive}
+                  progress={progressByTranche?.get(t.tranche)}
+                />
               </button>
             </li>
           );
@@ -117,6 +193,7 @@ export function TrancheSelect({
   tranches,
   active,
   onChange,
+  progressByTranche,
   className = '',
 }: TrancheRailProps) {
   return (
@@ -139,7 +216,11 @@ export function TrancheSelect({
               `${focusRing} ${isActive ? itemActive : itemInactive}`
             }
           >
-            <TrancheLabel summary={t} isActive={isActive} />
+            <TrancheLabel
+              summary={t}
+              isActive={isActive}
+              progress={progressByTranche?.get(t.tranche)}
+            />
           </button>
         );
       })}

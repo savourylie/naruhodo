@@ -4,11 +4,14 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 
 import CategoryFilter from '@/components/library/CategoryFilter';
+import ProgressSummary from '@/components/library/ProgressSummary';
 import SearchBar from '@/components/library/SearchBar';
 import TrancheRail, { TrancheSelect } from '@/components/library/TrancheRail';
 import WordGrid from '@/components/library/WordGrid';
+import { useProgress } from '@/lib/context/ProgressContext';
 import { useSettings } from '@/lib/context/SettingsContext';
 import { getCategories, getTrancheSummaries, getWords } from '@/lib/data';
+import { computeProgress } from '@/lib/progress';
 import { searchWords } from '@/lib/search';
 import type { WordType } from '@/lib/types';
 
@@ -48,6 +51,15 @@ export default function Home() {
   // (TICKET-018) — forwarded to the grid, which passes them to each card. Practice
   // reads the same context, so the settings stay consistent across both surfaces.
   const { settings } = useSettings();
+
+  // Practice progress (TICKET-021) — practiced-id set + reset, projected over the full
+  // word list into overall + per-tranche counts. Memoised on the (stable) word list and
+  // the practiced set, so it recomputes only when a word is marked or progress is reset.
+  const { practiced, reset } = useProgress();
+  const progress = useMemo(
+    () => computeProgress(allWords, practiced),
+    [allWords, practiced],
+  );
 
   // Reset pagination on every query change so clearing the box returns to a
   // clean first page rather than an inflated slice left over from prior "Load
@@ -90,6 +102,8 @@ export default function Home() {
     trancheSummaries.find((t) => t.tranche === activeTranche) ??
     trancheSummaries[0];
   const trancheTotal = activeSummary?.count ?? 0;
+  // Per-tranche progress for the active batch — drives the calm completion cue (AC3).
+  const activeProgress = progress.byTranche.get(activeTranche);
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
   // The selected tranche always has ≥1 word (getTrancheSummaries only emits
@@ -114,15 +128,29 @@ export default function Home() {
           tranches={trancheSummaries}
           active={activeTranche}
           onChange={handleTrancheChange}
+          progressByTranche={progress.byTranche}
+          overall={progress.overall}
+          onReset={reset}
         />
 
         {/* Content column — capped at the reading width so the 3-col grid keeps
             its calm proportions even with the rail in the left gutter. */}
         <div className="min-w-0 flex-1 lg:max-w-container-max">
           <div className="flex flex-col gap-stack-md md:flex-row md:items-center md:justify-between">
-            <h1 className="text-headline-lg text-on-surface">
-              Tranche {activeTranche} · {trancheTotal} Essential Words
-            </h1>
+            <div>
+              <h1 className="text-headline-lg text-on-surface">
+                Tranche {activeTranche} · {trancheTotal} Essential Words
+              </h1>
+              {activeProgress?.complete && (
+                <p
+                  role="status"
+                  className="mt-stack-sm text-body-md text-on-surface-variant"
+                >
+                  なるほど — you’ve practiced all {activeProgress.total} words in Tranche{' '}
+                  {activeTranche}.
+                </p>
+              )}
+            </div>
             <Link
               href={{ pathname: '/practice', query: practiceQuery }}
               className="self-start rounded border border-on-surface bg-on-surface px-stack-lg py-stack-md text-body-md text-paper transition-opacity motion-reduce:transition-none hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-paper md:self-auto"
@@ -131,12 +159,21 @@ export default function Home() {
             </Link>
           </div>
 
+          {/* Mobile progression summary — the rail carries this on desktop; here it
+              sits above the tranche chips, hidden at lg. */}
+          <ProgressSummary
+            overall={progress.overall}
+            onReset={reset}
+            className="mt-stack-lg lg:hidden"
+          />
+
           {/* Mobile tranche selector — collapses the rail into a chip row above
               the search box; hidden at lg where the rail takes over. */}
           <TrancheSelect
             tranches={trancheSummaries}
             active={activeTranche}
             onChange={handleTrancheChange}
+            progressByTranche={progress.byTranche}
             className="mt-stack-lg"
           />
 
