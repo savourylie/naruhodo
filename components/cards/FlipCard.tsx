@@ -4,6 +4,7 @@ import { Fragment, type ReactNode } from 'react';
 
 import CategoryChip from '@/components/cards/CategoryChip';
 import FalseFriendBadge from '@/components/cards/FalseFriendBadge';
+import Ruby from '@/components/common/Ruby';
 import type { Word } from '@/lib/types';
 
 interface FlipCardProps {
@@ -17,10 +18,9 @@ interface FlipCardProps {
   /** Toggle handler, fired on click / Enter / Space. */
   onFlip: () => void;
   /**
-   * Show furigana above the kanji. Accepted now for the controlled contract but
-   * intentionally INERT this ticket: the front always stays bare (PRD §4.1 "guess
-   * the reading") and the back already shows the reading line. Real ruby is
-   * TICKET-017 — that ticket wires this prop in.
+   * Show furigana (ruby) when on. Renders the reading above the front 表記 and over
+   * the target word inside the example sentence; default `false` keeps the front bare
+   * (PRD §4.1 "guess the reading"). The back's reading line is always shown regardless.
    */
   showFurigana?: boolean;
   /** Which Chinese script the meaning is shown in: 'tw' (Traditional, default) or 'cn'. */
@@ -34,8 +34,12 @@ interface FlipCardProps {
  * sentence; render the sentence unchanged if it doesn't appear (e.g. a conjugated
  * form). Mirrors the mockup ("Japanese ... with the target word emphasized") while
  * degrading gracefully — never throws, never partially matches.
+ *
+ * When `reading` is supplied (furigana on, TICKET-017), the emphasised target also
+ * gets ruby with that reading — annotating only the target word (the one token whose
+ * reading we know precisely), not the whole sentence. Other kanji stay bare.
  */
-function emphasizeTarget(sentence: string, target: string): ReactNode {
+function emphasizeTarget(sentence: string, target: string, reading?: string): ReactNode {
   if (!target || !sentence.includes(target)) return sentence;
   const parts = sentence.split(target);
   return parts.map((part, i) => (
@@ -43,7 +47,7 @@ function emphasizeTarget(sentence: string, target: string): ReactNode {
       {part}
       {i < parts.length - 1 && (
         <strong className="font-semibold underline decoration-outline-variant underline-offset-4">
-          {target}
+          {reading ? <Ruby base={target} reading={reading} furigana /> : target}
         </strong>
       )}
     </Fragment>
@@ -110,8 +114,7 @@ export default function FlipCard({
   word,
   flipped,
   onFlip,
-  // `showFurigana` is intentionally not destructured — it is part of the controlled
-  // contract (callers may pass it) but inert until TICKET-017. See the prop doc.
+  showFurigana = false,
   script = 'tw',
   className = '',
 }: FlipCardProps) {
@@ -175,7 +178,7 @@ export default function FlipCard({
           below, in a left-ruled box (DESIGN.md § Components > Example Sentences). */}
       <div className="mt-stack-lg border-l-4 border-outline-variant pl-stack-md text-left">
         <p className="text-japanese-reading text-on-surface">
-          {emphasizeTarget(word.example.ja, word.word)}
+          {emphasizeTarget(word.example.ja, word.word, showFurigana ? word.reading : undefined)}
         </p>
         <p className="mt-stack-sm font-sans text-body-md text-on-surface-variant">
           {word.example.zh}
@@ -218,7 +221,9 @@ export default function FlipCard({
           aria-hidden={flipped}
           className={`absolute inset-0 flex flex-col items-center justify-center [backface-visibility:hidden] ${faceSurface}`}
         >
-          <span className="text-center text-card-kanji text-on-surface">{word.word}</span>
+          <span className="text-center text-card-kanji text-on-surface">
+            <Ruby base={word.word} reading={word.reading} furigana={showFurigana} />
+          </span>
           <span
             aria-hidden="true"
             className="absolute bottom-card-padding-mobile right-card-padding-mobile text-on-surface-variant opacity-40 md:bottom-card-padding md:right-card-padding"

@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { useSettings } from '@/lib/context/SettingsContext';
+
 const links = [
   { href: '/', label: 'Library' },
   { href: '/practice', label: 'Practice' },
@@ -10,6 +12,8 @@ const links = [
 
 export default function TopNav() {
   const pathname = usePathname();
+  // Read before any early return so the hook order stays stable (Rules of Hooks).
+  const { settings, toggleFurigana } = useSettings();
 
   // Practice is a full-screen, minimal-chrome stage (TICKET-014): hide the global
   // nav there so the card dominates and the in-page "Back to Library" is the sole
@@ -59,6 +63,24 @@ export default function TopNav() {
             );
           })}
         </ul>
+
+        {/* Furigana toggle (TICKET-017). Library-only by construction — TopNav
+            returns null on /practice — but the preference it sets applies there too
+            via SettingsContext. Understated text toggle per DESIGN.md § Toggles:
+            underline + weight for the active state, not a loud switch. */}
+        <button
+          type="button"
+          onClick={toggleFurigana}
+          aria-pressed={settings.showFurigana}
+          className={
+            `${linkBase} ml-auto ` +
+            (settings.showFurigana
+              ? 'font-semibold text-on-surface underline underline-offset-4'
+              : 'text-on-surface-variant hover:text-on-surface')
+          }
+        >
+          Show furigana
+        </button>
       </nav>
     </header>
   );

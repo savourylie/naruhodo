@@ -6,6 +6,7 @@ import Link from 'next/link';
 import CategoryFilter from '@/components/library/CategoryFilter';
 import SearchBar from '@/components/library/SearchBar';
 import WordGrid from '@/components/library/WordGrid';
+import { useSettings } from '@/lib/context/SettingsContext';
 import { getCategories, getTranches, getWords } from '@/lib/data';
 import { searchWords } from '@/lib/search';
 import type { WordType } from '@/lib/types';
@@ -37,6 +38,10 @@ export default function Home() {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<WordType | null>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  // Global furigana preference (TICKET-017) — forwarded to the grid, which passes it
+  // to each card. Practice reads the same context, so the setting stays consistent.
+  const { settings } = useSettings();
 
   // Reset pagination on every query change so clearing the box returns to a
   // clean first page rather than an inflated slice left over from prior "Load
@@ -118,7 +123,7 @@ export default function Home() {
         </p>
       ) : (
         <>
-          <WordGrid words={visible} className="mt-stack-lg" />
+          <WordGrid words={visible} showFurigana={settings.showFurigana} className="mt-stack-lg" />
 
           <div className="mt-stack-lg flex flex-col items-center gap-stack-md">
             {hasMore && (

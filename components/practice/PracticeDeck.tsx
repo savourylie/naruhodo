@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams, type ReadonlyURLSearchParams } from 'next/navigation';
 
 import FlipCard from '@/components/cards/FlipCard';
+import { useSettings } from '@/lib/context/SettingsContext';
 import { getWords } from '@/lib/data';
 import { WORD_TYPES, categoryMeta, type Word, type WordType } from '@/lib/types';
 import { useKeyboard } from '@/lib/useKeyboard';
@@ -103,6 +104,8 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  // Furigana preference set in the Library (TopNav) applies here too — same context.
+  const { settings } = useSettings();
   const count = deck.length;
 
   // Defined above the empty-state early return so the keyboard hook below can be
@@ -197,7 +200,13 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
       {/* The card is the stage; the rest is deliberately quiet around it. */}
       <div className="flex flex-1 flex-col items-center justify-center gap-stack-lg px-margin-page">
         <div className="w-full max-w-[600px]">
-          <FlipCard word={current} flipped={flipped} onFlip={flip} script="tw" />
+          <FlipCard
+            word={current}
+            flipped={flipped}
+            onFlip={flip}
+            showFurigana={settings.showFurigana}
+            script="tw"
+          />
         </div>
 
         {/* Explicit flip affordance (the card itself also flips on click). Filled
