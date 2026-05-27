@@ -28,7 +28,19 @@ const notoSerifJP = Noto_Serif_JP({
 export const metadata: Metadata = {
   title: 'Naruhodo（なるほど）',
   description:
-    'High-frequency Japanese word lookup and practice for Chinese-speaking learners.',
+    '為華語母語者打造的日語高頻詞速查與練習工具——精準標出漢字陷阱詞。',
+  // Open Graph for link previews. No metadataBase / absolute URL is set: under
+  // `output: 'export'` to the root domain, relative asset URLs resolve fine and
+  // the deploy host isn't baked in here (keeps a domain change config-free).
+  openGraph: {
+    title: 'Naruhodo（なるほど）',
+    description:
+      '為華語母語者打造的日語高頻詞速查與練習工具——精準標出漢字陷阱詞。',
+    type: 'website',
+    // OG locale uses language_TERRITORY (not the BCP-47 script subtag used by
+    // <html lang="zh-Hant">); zh_TW matches the Traditional-Chinese audience.
+    locale: 'zh_TW',
+  },
 };
 
 export default function RootLayout({
@@ -37,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja" className={`${inter.variable} ${notoSerifJP.variable}`}>
+    <html lang="zh-Hant" className={`${inter.variable} ${notoSerifJP.variable}`}>
       <body>
         <SettingsProvider>
           <ProgressProvider>
