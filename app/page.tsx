@@ -39,8 +39,9 @@ export default function Home() {
   const [activeCategory, setActiveCategory] = useState<WordType | null>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  // Global furigana preference (TICKET-017) — forwarded to the grid, which passes it
-  // to each card. Practice reads the same context, so the setting stays consistent.
+  // Global display preferences — furigana (TICKET-017) and 繁/簡 meaning script
+  // (TICKET-018) — forwarded to the grid, which passes them to each card. Practice
+  // reads the same context, so the settings stay consistent across both surfaces.
   const { settings } = useSettings();
 
   // Reset pagination on every query change so clearing the box returns to a
@@ -123,7 +124,12 @@ export default function Home() {
         </p>
       ) : (
         <>
-          <WordGrid words={visible} showFurigana={settings.showFurigana} className="mt-stack-lg" />
+          <WordGrid
+            words={visible}
+            showFurigana={settings.showFurigana}
+            script={settings.meaningScript}
+            className="mt-stack-lg"
+          />
 
           <div className="mt-stack-lg flex flex-col items-center gap-stack-md">
             {hasMore && (
