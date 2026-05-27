@@ -2,19 +2,22 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
+import type { Script } from '@/lib/meaning';
+
 /**
  * App-wide user preferences (TICKET-017) — the first React context in the app.
  *
  * Intentionally a small, extensible object rather than a lone boolean: TICKET-018
- * (繁/簡 Chinese-meaning toggle) will add a `meaningScript` field here without
- * touching consumers that only read `showFurigana`. Keep it dependency-free and
- * JSON-serialisable — the whole object is round-tripped through localStorage as one
- * blob (see STORAGE_KEY), so a new setting needs no new storage wiring.
+ * (繁/簡 Chinese-meaning toggle) adds `meaningScript` here without touching consumers
+ * that only read `showFurigana`. Keep it dependency-free and JSON-serialisable — the
+ * whole object is round-tripped through localStorage as one blob (see STORAGE_KEY), so
+ * a new setting needs no new storage wiring.
  */
 export interface Settings {
   /** Render the reading as ruby (furigana) above the word. Default OFF (PRD §4.1). */
   showFurigana: boolean;
-  // TICKET-018 will add: meaningScript: 'tw' | 'cn';
+  /** Which Chinese script meanings are shown in (TICKET-018). Default 'tw' (繁). */
+  meaningScript: Script;
 }
 
 /**
@@ -24,6 +27,7 @@ export interface Settings {
  */
 const DEFAULT_SETTINGS: Settings = {
   showFurigana: false,
+  meaningScript: 'tw',
 };
 
 /** Single namespaced localStorage key holding the whole Settings object as JSON. */
@@ -58,6 +62,10 @@ function readStoredSettings(): Settings {
         typeof parsed.showFurigana === 'boolean'
           ? parsed.showFurigana
           : DEFAULT_SETTINGS.showFurigana,
+      meaningScript:
+        parsed.meaningScript === 'tw' || parsed.meaningScript === 'cn'
+          ? parsed.meaningScript
+          : DEFAULT_SETTINGS.meaningScript,
     };
   } catch {
     return DEFAULT_SETTINGS;

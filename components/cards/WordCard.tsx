@@ -3,6 +3,7 @@
 import CategoryChip from '@/components/cards/CategoryChip';
 import FalseFriendBadge from '@/components/cards/FalseFriendBadge';
 import Ruby from '@/components/common/Ruby';
+import { meaningFor, type Script } from '@/lib/meaning';
 import type { Word } from '@/lib/types';
 
 interface WordCardProps {
@@ -15,11 +16,11 @@ interface WordCardProps {
    */
   showFurigana?: boolean;
   /**
-   * Which Chinese script the meaning is shown in: 'tw' (Traditional, default)
-   * or 'cn' (Simplified). The library grid (TICKET-009) passes the global
-   * script toggle here once that ticket lands.
+   * Which Chinese script the meaning is shown in: 'tw' (Traditional, default) or
+   * 'cn' (Simplified). The Library grid forwards the global 繁/簡 toggle here
+   * (TICKET-018).
    */
-  script?: 'tw' | 'cn';
+  script?: Script;
   /**
    * Optional select handler — the grid decides what a click does (open detail /
    * flip). When provided, the whole card becomes a focusable, keyboard-
@@ -49,7 +50,7 @@ export default function WordCard({
   onClick,
   className = '',
 }: WordCardProps) {
-  const meaning = script === 'cn' ? word.meaning_zh_cn : word.meaning_zh_tw;
+  const meaning = meaningFor(word, script);
 
   // Surface + flat-elevation outline shared by the interactive and static
   // variants. Border darkens surface-muted -> outline-variant on hover, staying

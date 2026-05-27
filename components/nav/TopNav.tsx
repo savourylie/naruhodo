@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import ScriptToggle from '@/components/nav/ScriptToggle';
 import { useSettings } from '@/lib/context/SettingsContext';
 
 const links = [
@@ -64,23 +65,27 @@ export default function TopNav() {
           })}
         </ul>
 
-        {/* Furigana toggle (TICKET-017). Library-only by construction — TopNav
-            returns null on /practice — but the preference it sets applies there too
-            via SettingsContext. Understated text toggle per DESIGN.md § Toggles:
-            underline + weight for the active state, not a loud switch. */}
-        <button
-          type="button"
-          onClick={toggleFurigana}
-          aria-pressed={settings.showFurigana}
-          className={
-            `${linkBase} ml-auto ` +
-            (settings.showFurigana
-              ? 'font-semibold text-on-surface underline underline-offset-4'
-              : 'text-on-surface-variant hover:text-on-surface')
-          }
-        >
-          Show furigana
-        </button>
+        {/* Display toggles, right-aligned (TICKET-017 furigana + TICKET-018 繁/簡).
+            Library-only by construction — TopNav returns null on /practice — but the
+            preferences they set apply there too via SettingsContext. Understated text
+            toggles per DESIGN.md § Toggles: underline + weight for the active state,
+            not loud switches. */}
+        <div className="ml-auto flex items-center gap-stack-lg">
+          <button
+            type="button"
+            onClick={toggleFurigana}
+            aria-pressed={settings.showFurigana}
+            className={
+              `${linkBase} ` +
+              (settings.showFurigana
+                ? 'font-semibold text-on-surface underline underline-offset-4'
+                : 'text-on-surface-variant hover:text-on-surface')
+            }
+          >
+            Show furigana
+          </button>
+          <ScriptToggle />
+        </div>
       </nav>
     </header>
   );

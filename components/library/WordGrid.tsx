@@ -1,4 +1,5 @@
 import WordCard from '@/components/cards/WordCard';
+import type { Script } from '@/lib/meaning';
 import type { Word } from '@/lib/types';
 
 interface WordGridProps {
@@ -12,6 +13,8 @@ interface WordGridProps {
   words: Word[];
   /** When true, each card renders the reading as ruby above the word (TICKET-017). */
   showFurigana?: boolean;
+  /** Which Chinese script each card's meaning is shown in (TICKET-018). Default 'tw'. */
+  script?: Script;
   /** Extra classes for the grid container (e.g. top spacing from the heading). */
   className?: string;
 }
@@ -23,16 +26,21 @@ interface WordGridProps {
  * (1.5rem) spacing, inside the page's 1024px container.
  *
  * Stateless and presentational: it maps `words` to static (non-interactive)
- * WordCards, forwarding the `showFurigana` display flag. The library is
- * browsing-only, so cards are not clickable here (flip / detail is a later ticket).
+ * WordCards, forwarding the `showFurigana` and `script` display flags. The library
+ * is browsing-only, so cards are not clickable here (flip / detail is a later ticket).
  */
-export default function WordGrid({ words, showFurigana = false, className = '' }: WordGridProps) {
+export default function WordGrid({
+  words,
+  showFurigana = false,
+  script = 'tw',
+  className = '',
+}: WordGridProps) {
   return (
     <div
       className={`grid grid-cols-1 gap-gutter-grid sm:grid-cols-2 lg:grid-cols-3 ${className}`}
     >
       {words.map((word) => (
-        <WordCard key={word.id} word={word} showFurigana={showFurigana} />
+        <WordCard key={word.id} word={word} showFurigana={showFurigana} script={script} />
       ))}
     </div>
   );

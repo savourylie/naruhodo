@@ -205,7 +205,7 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
             flipped={flipped}
             onFlip={flip}
             showFurigana={settings.showFurigana}
-            script="tw"
+            script={settings.meaningScript}
           />
         </div>
 

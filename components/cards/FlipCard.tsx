@@ -5,6 +5,7 @@ import { Fragment, type ReactNode } from 'react';
 import CategoryChip from '@/components/cards/CategoryChip';
 import FalseFriendBadge from '@/components/cards/FalseFriendBadge';
 import Ruby from '@/components/common/Ruby';
+import { meaningFor, type Script } from '@/lib/meaning';
 import type { Word } from '@/lib/types';
 
 interface FlipCardProps {
@@ -23,8 +24,11 @@ interface FlipCardProps {
    * (PRD §4.1 "guess the reading"). The back's reading line is always shown regardless.
    */
   showFurigana?: boolean;
-  /** Which Chinese script the meaning is shown in: 'tw' (Traditional, default) or 'cn'. */
-  script?: 'tw' | 'cn';
+  /**
+   * Which Chinese script the meaning is shown in: 'tw' (Traditional, default) or 'cn'.
+   * The Practice deck forwards the global 繁/簡 toggle here (TICKET-018).
+   */
+  script?: Script;
   /** Extra classes for the parent (sizing / placement). */
   className?: string;
 }
@@ -118,7 +122,7 @@ export default function FlipCard({
   script = 'tw',
   className = '',
 }: FlipCardProps) {
-  const meaning = script === 'cn' ? word.meaning_zh_cn : word.meaning_zh_tw;
+  const meaning = meaningFor(word, script);
 
   // Border + paper surface + responsive padding, shared by both faces and the sizer.
   const faceSurface =
