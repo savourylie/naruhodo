@@ -54,11 +54,14 @@ export default function WordCard({
 
   // Surface + flat-elevation outline shared by the interactive and static
   // variants. Border darkens surface-muted -> outline-variant on hover, staying
-  // 1px (no layout shift); reduced-motion users skip the colour transition.
+  // 1px (no layout shift); a near-imperceptible tinted ambient shadow lifts the
+  // card on hover for tactile feedback (DESIGN.md § Elevation & Depth) — box-shadow,
+  // so still shift-free. Reduced-motion users skip the colour/shadow transition.
   const surface =
     'relative flex flex-col rounded border border-surface-muted bg-paper ' +
     'p-card-padding-mobile md:p-card-padding ' +
-    'transition-colors motion-reduce:transition-none hover:border-outline-variant';
+    'transition-[border-color,box-shadow] motion-reduce:transition-none ' +
+    'hover:border-outline-variant hover:shadow-[0_2px_8px_rgba(31,27,23,0.06)]';
 
   const content = (
     <>

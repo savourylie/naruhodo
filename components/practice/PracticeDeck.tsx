@@ -169,11 +169,11 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
   if (count === 0) {
     return (
       <main className="flex min-h-[100svh] flex-col">
-        <header className="flex items-start justify-between px-margin-page py-stack-lg">
+        <header className="flex items-start justify-between px-stack-md md:px-margin-page py-stack-lg">
           {backLink}
           <span className="text-label-caps text-on-surface-variant">{scopeLabel}</span>
         </header>
-        <div className="flex flex-1 flex-col items-center justify-center px-margin-page text-center">
+        <div className="flex flex-1 flex-col items-center justify-center px-stack-md md:px-margin-page text-center">
           <p role="status" className="text-headline-lg text-on-surface">
             No cards in this scope.
           </p>
@@ -199,7 +199,7 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
   return (
     <main className="flex min-h-[100svh] flex-col">
       {/* Minimal chrome: exit (left); scope label + position counter (right). */}
-      <header className="flex items-start justify-between px-margin-page py-stack-lg">
+      <header className="flex items-start justify-between px-stack-md md:px-margin-page py-stack-lg">
         {backLink}
         <div className="flex flex-col items-end">
           <span className="text-label-caps text-on-surface-variant">{scopeLabel}</span>
@@ -211,7 +211,7 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
       </header>
 
       {/* The card is the stage; the rest is deliberately quiet around it. */}
-      <div className="flex flex-1 flex-col items-center justify-center gap-stack-lg px-margin-page">
+      <div className="flex flex-1 flex-col items-center justify-center gap-stack-lg px-stack-md md:px-margin-page">
         <div className="w-full max-w-[600px]">
           <FlipCard
             word={current}
@@ -265,7 +265,7 @@ function DeckRunner({ deck, scopeLabel }: DeckRunnerProps) {
           source casing here is for readability only. */}
       <footer
         aria-hidden="true"
-        className="px-margin-page pb-stack-lg text-center text-label-caps text-on-surface-variant opacity-40"
+        className="px-stack-md md:px-margin-page pb-stack-lg text-center text-label-caps text-on-surface-variant opacity-40"
       >
         Space — Flip · ← Prev · → Next · Esc — Exit
       </footer>

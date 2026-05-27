@@ -20,7 +20,7 @@ export default function PracticePage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-[100svh] flex-col items-center justify-center px-margin-page">
+        <main className="flex min-h-[100svh] flex-col items-center justify-center px-stack-md md:px-margin-page">
           <p role="status" className="text-body-md text-on-surface-variant">
             Loading practice…
           </p>

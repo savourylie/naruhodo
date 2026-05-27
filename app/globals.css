@@ -89,4 +89,33 @@
     margin-bottom: 0.1em;
     color: var(--color-on-surface-variant);
   }
+
+  /* Shared focus treatment (TICKET-025) — the "crisp 2px primary border" from
+     DESIGN.md § Elevation & Depth, rendered as a box-shadow ring so it never
+     shifts layout and follows the element's border-radius. One definition so
+     every interactive control (nav links, toggles, chips, cards, buttons) shows
+     an identical charcoal ring on a paper offset. Components may still apply the
+     equivalent Tailwind `focus-visible:ring-*` utilities inline; this class is
+     the canonical form used where utility soup would obscure intent (the nav). */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  }
+}
+
+/* Reduced-motion safety net (TICKET-025, AC2). Complements the per-component
+   `motion-reduce:transition-none` classes (e.g. the FlipCard flip): this global
+   rule also neutralises any transition/animation that wasn't individually
+   guarded — color fades on nav links and toggles, future additions — for users
+   who ask the OS for less motion. Durations collapse to ~0 (not 0, so transition
+   *end* events still fire) and animations run once. Transforms themselves are
+   untouched, so the flip still lands on the correct face — it just snaps. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

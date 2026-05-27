@@ -27,19 +27,21 @@ export default function TopNav() {
     href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   const linkBase =
-    'text-body-md transition-colors focus-visible:outline focus-visible:outline-2 ' +
-    'focus-visible:outline-offset-2 focus-visible:outline-on-surface';
+    'text-body-md rounded-sm transition-colors motion-reduce:transition-none focus-ring';
 
   return (
     <header className="border-b border-surface-muted">
+      {/* flex-wrap + tighter mobile gaps so the wordmark, links, and display toggles
+          reflow onto a second row instead of overflowing (no horizontal scroll at
+          320–480px); the row spaces back out to gap-stack-lg from md up. */}
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-container-max items-center gap-stack-lg px-stack-md py-stack-md md:px-margin-page"
+        className="mx-auto flex max-w-container-max flex-wrap items-center gap-x-stack-md gap-y-stack-sm px-stack-md py-stack-md md:gap-x-stack-lg md:px-margin-page"
       >
         {/* Wordmark = home affordance, NOT a nav item — no aria-current/underline here. */}
         <Link
           href="/"
-          className="text-headline-lg text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface"
+          className="text-headline-lg text-on-surface rounded-sm focus-ring"
         >
           Naruhodo
         </Link>
@@ -70,7 +72,7 @@ export default function TopNav() {
             preferences they set apply there too via SettingsContext. Understated text
             toggles per DESIGN.md § Toggles: underline + weight for the active state,
             not loud switches. */}
-        <div className="ml-auto flex items-center gap-stack-lg">
+        <div className="ml-auto flex items-center gap-stack-md md:gap-stack-lg">
           <button
             type="button"
             onClick={toggleFurigana}

@@ -26,8 +26,7 @@ export default function ScriptToggle() {
   const { settings, setSetting } = useSettings();
 
   const base =
-    'text-body-md transition-colors focus-visible:outline focus-visible:outline-2 ' +
-    'focus-visible:outline-offset-2 focus-visible:outline-on-surface';
+    'text-body-md rounded-sm transition-colors motion-reduce:transition-none focus-ring';
 
   return (
     <div role="group" aria-label="中文釋義" className="flex items-center gap-1">

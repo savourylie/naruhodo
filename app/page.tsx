@@ -121,7 +121,7 @@ export default function Home() {
   if (activeCategory) practiceQuery.category = activeCategory;
 
   return (
-    <main className="mx-auto w-full max-w-[1280px] px-margin-page py-stack-lg">
+    <main className="mx-auto w-full max-w-[1280px] px-stack-md py-stack-lg md:px-margin-page">
       <div className="flex flex-col gap-stack-lg lg:flex-row lg:gap-gutter-grid">
         {/* Desktop progression rail — left gutter, hidden below lg. */}
         <TrancheRail

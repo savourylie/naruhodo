@@ -196,6 +196,14 @@ export default function FlipCard({
       }
       className={
         'relative block w-full cursor-pointer rounded text-left [perspective:1200px] ' +
+        // Near-imperceptible tinted ambient shadow (DESIGN.md § Elevation & Depth):
+        // faint at rest, a touch stronger on hover, and lifted once flipped — the
+        // "active state" tactile cue. Box-shadow only, so it never shifts layout;
+        // reduced-motion users get the change instantly (no transition).
+        'transition-shadow motion-reduce:transition-none ' +
+        (flipped
+          ? 'shadow-[0_4px_16px_rgba(31,27,23,0.08)] '
+          : 'shadow-[0_1px_3px_rgba(31,27,23,0.04)] hover:shadow-[0_2px_8px_rgba(31,27,23,0.06)] ') +
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface ' +
         `focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${className}`
       }
