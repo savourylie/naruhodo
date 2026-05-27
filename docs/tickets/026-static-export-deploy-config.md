@@ -1,10 +1,10 @@
 # [TICKET-026] Static Export & Deployment Config
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #025
+- Requires: #025 ✅
 
 ## Description
 Finalize the build for production static hosting at `naruhodo.munch.love` (PRD §7). Confirm the Next.js static export emits a complete, self-contained `out/` (HTML, fonts, JSON, assets) that runs with no server, add proper document metadata (Traditional-Chinese `<html lang>`, title, description, favicon), and provide a 404 page. This is the last implementation ticket before the final end-to-end checkpoint.

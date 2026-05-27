@@ -1,7 +1,7 @@
 # [TICKET-025] Responsive & Motion Polish
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #024 ✅
@@ -10,10 +10,10 @@
 Polish the experience to the design system's standard: mobile-first responsiveness, a smooth card-flip micro-interaction, calm focus/hover states, and motion that respects user preferences. The PRD calls for a mobile-first layout with fluid card-flip animation (§8), and `DESIGN.md` specifies near-imperceptible tactile feedback and crisp 2px focus borders (§ Elevation & Depth). This is the pass that makes the app feel like the "premium physical flashcard set" the brand promises.
 
 ## Acceptance Criteria
-- [ ] All screens (Library, Practice) are fully usable on mobile: single-column grid, reduced page margins (`1rem`), mobile kanji scale, and the tranche rail collapsed to a compact control.
-- [ ] The flip-card animation is smooth and consistent; `prefers-reduced-motion` users get an instant, non-animated flip and reduced transitions elsewhere.
-- [ ] Interactive elements have visible, consistent focus states (crisp 2px primary border per § Elevation & Depth) and accessible hit targets; hover feedback on cards is subtle and shift-free.
-- [ ] Color contrast for text/meanings/notes meets a reasonable accessibility bar on the paper background (warning-red note text remains legible).
+- [x] All screens (Library, Practice) are fully usable on mobile: single-column grid, reduced page margins (`1rem`), mobile kanji scale, and the tranche rail collapsed to a compact control.
+- [x] The flip-card animation is smooth and consistent; `prefers-reduced-motion` users get an instant, non-animated flip and reduced transitions elsewhere.
+- [x] Interactive elements have visible, consistent focus states (crisp 2px primary border per § Elevation & Depth) and accessible hit targets; hover feedback on cards is subtle and shift-free.
+- [x] Color contrast for text/meanings/notes meets a reasonable accessibility bar on the paper background (warning-red note text remains legible).
 
 ## Design Reference
 > `docs/design-system/naruhodo_design_system/DESIGN.md`
