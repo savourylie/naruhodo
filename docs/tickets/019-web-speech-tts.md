@@ -1,7 +1,7 @@
 # [TICKET-019] Web Speech TTS Playback
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #016 ✅
@@ -12,10 +12,10 @@ Give words a voice using the browser's built-in Web Speech API (`SpeechSynthesis
 Because TTS support and Japanese voice availability vary by browser, the feature must detect support and degrade gracefully (button hidden or disabled) rather than erroring.
 
 ## Acceptance Criteria
-- [ ] Clicking the audio button on the flip-card back speaks the word's `reading`/`word` via `SpeechSynthesis` with `lang = 'ja-JP'` (PRD §10 acceptance criterion).
-- [ ] If `SpeechSynthesis` is unavailable or no `ja-JP` voice exists, the button is disabled/hidden and nothing throws.
-- [ ] Repeated clicks cancel any in-progress utterance before speaking again (no overlapping audio).
-- [ ] The button matches the speaker-icon affordance in the mockup and is keyboard-activatable.
+- [x] Clicking the audio button on the flip-card back speaks the word's `reading`/`word` via `SpeechSynthesis` with `lang = 'ja-JP'` (PRD §10 acceptance criterion).
+- [x] If `SpeechSynthesis` is unavailable or no `ja-JP` voice exists, the button is disabled/hidden and nothing throws.
+- [x] Repeated clicks cancel any in-progress utterance before speaking again (no overlapping audio).
+- [x] The button matches the speaker-icon affordance in the mockup and is keyboard-activatable.
 
 ## Design Reference
 > `docs/design-system/naruhodo_practice_mode_back/screen.png` (speaker icon under the word)
