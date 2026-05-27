@@ -1,7 +1,7 @@
 # [TICKET-020] Tranche Selection & Progression Rail
 
 ## Status
-`pending`
+`done`
 
 ## Dependencies
 - Requires: #016 ✅
@@ -12,10 +12,10 @@ Introduce the tranche (批次) mechanic that delivers the PRD's "背得完" feel
 This ticket delivers tranche selection and the rail UI; the per-tranche progress tracking and completion cue come next in TICKET-021.
 
 ## Acceptance Criteria
-- [ ] A progression rail renders the available tranches with their range and level label; the active tranche is visually emphasized (per the search mockup's rail).
-- [ ] Selecting a tranche filters the Library grid to that tranche and updates the "Tranche N · X words" heading and count.
-- [ ] The selected tranche scopes the Practice deck (entering Practice drills only that tranche).
-- [ ] On mobile the rail collapses into an accessible control (e.g. a dropdown/segmented control) rather than a fixed sidebar.
+- [x] A progression rail renders the available tranches with their range and level label; the active tranche is visually emphasized (per the search mockup's rail).
+- [x] Selecting a tranche filters the Library grid to that tranche and updates the "Tranche N · X words" heading and count.
+- [x] The selected tranche scopes the Practice deck (entering Practice drills only that tranche).
+- [x] On mobile the rail collapses into an accessible control (e.g. a dropdown/segmented control) rather than a fixed sidebar.
 
 ## Design Reference
 > `docs/design-system/naruhodo_search_filters/screen.png` (left rail: "PROGRESSION 357/850", Tranche 1 1–200 Fundamental active, Tranche 2/3/4 with levels)

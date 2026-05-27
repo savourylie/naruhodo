@@ -1,10 +1,10 @@
 # [TICKET-021] Progress Tracking & "Batch Complete" Sense
 
 ## Status
-`blocked`
+`pending`
 
 ## Dependencies
-- Requires: #020
+- Requires: #020 ✅
 
 ## Description
 Give the tranche mechanic its payoff: a sense of progress and the satisfaction of finishing a batch (PRD §6, §9 P1 — "背完一批的成就感"). Track how many words in a tranche the learner has seen/practiced, show an overall progression indicator (e.g. "357 / 850 High-Frequency Words" as in the mockup), and surface a completion cue when a tranche is fully practiced. State is local-only (no accounts, PRD §2) and persisted to `localStorage`.
