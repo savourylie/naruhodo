@@ -12,8 +12,8 @@
  * the production build dead-code-eliminates. The authoritative, bundle-safe
  * check lives in scripts/validate-data.ts (`npm run validate:data`).
  */
-import type { Word, WordType } from './types';
-import { WORD_TYPES } from './types';
+import type { TrancheSummary, Word, WordType } from './types';
+import { trancheLevels, WORD_TYPES } from './types';
 import wordsJson from '../data/words.json';
 
 // Single trust boundary: the JSON is cast to Word[] exactly once, here.
@@ -29,11 +29,55 @@ export function getWords(): Word[] {
 }
 
 /**
- * Distinct tranche numbers present in the data, ascending. Drives the tranche
- * rail (TICKET-020). For the seed this is `[1]`.
+ * Distinct tranche numbers present in the data, ascending. For the seed this is
+ * `[1]`. Kept as a lightweight primitive; the Tranche Rail (TICKET-020) renders
+ * from `getTrancheSummaries()` below, which carries the count/range/level too.
  */
 export function getTranches(): number[] {
   return [...new Set(words.map((w) => w.tranche))].sort((a, b) => a - b);
+}
+
+/**
+ * One summary per distinct tranche present in the data, ascending — the rows the
+ * Tranche Rail renders (TICKET-020). Single pass over `words`: groups by tranche,
+ * tracking count and the running min/max `freq_rank` (the batch's range). The
+ * level label comes from `trancheLevels`, falling back to "Batch N" so a
+ * newly-added tranche always renders even before its label is authored.
+ *
+ * Only non-empty tranches appear (every emitted tranche has ≥1 word), so the
+ * page can safely default its selection to `summaries[0].tranche`. For the seed
+ * this returns a single summary for tranche 1.
+ */
+export function getTrancheSummaries(): TrancheSummary[] {
+  const byTranche = new Map<
+    number,
+    { count: number; rangeStart: number; rangeEnd: number }
+  >();
+
+  for (const w of words) {
+    const acc = byTranche.get(w.tranche);
+    if (acc === undefined) {
+      byTranche.set(w.tranche, {
+        count: 1,
+        rangeStart: w.freq_rank,
+        rangeEnd: w.freq_rank,
+      });
+    } else {
+      acc.count += 1;
+      if (w.freq_rank < acc.rangeStart) acc.rangeStart = w.freq_rank;
+      if (w.freq_rank > acc.rangeEnd) acc.rangeEnd = w.freq_rank;
+    }
+  }
+
+  return [...byTranche.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([tranche, { count, rangeStart, rangeEnd }]) => ({
+      tranche,
+      count,
+      rangeStart,
+      rangeEnd,
+      level: trancheLevels[tranche]?.level ?? `Batch ${tranche}`,
+    }));
 }
 
 /**

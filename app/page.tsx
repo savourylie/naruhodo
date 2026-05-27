@@ -5,8 +5,9 @@ import Link from 'next/link';
 
 import CategoryFilter from '@/components/library/CategoryFilter';
 import SearchBar from '@/components/library/SearchBar';
+import TrancheRail, { TrancheSelect } from '@/components/library/TrancheRail';
 import WordGrid from '@/components/library/WordGrid';
-import { getCategories, getTranches, getWords } from '@/lib/data';
+import { getCategories, getTrancheSummaries, getWords } from '@/lib/data';
 import { searchWords } from '@/lib/search';
 import type { WordType } from '@/lib/types';
 
@@ -15,25 +16,29 @@ import type { WordType } from '@/lib/types';
 const PAGE_SIZE = 9;
 
 /**
- * Library (home) page — the app's primary surface (TICKET-009). Renders the
- * seed vocabulary as a responsive grid of Word Cards under a tranche heading,
- * with a multi-key search box (TICKET-010), a category filter row (TICKET-011),
- * a "Load More" control, a "Showing X of Y words" status line, and a calm empty
- * state for no matches.
+ * Library (home) page — the app's primary surface (TICKET-009). Renders one
+ * tranche of the seed vocabulary as a responsive grid of Word Cards, with a
+ * tranche progression rail (TICKET-020), a multi-key search box (TICKET-010), a
+ * category filter row (TICKET-011), a "Load More" control, a "Showing X of Y
+ * words" status line, and a calm empty state.
  *
- * The full word list is held here; the category filter and search chain as pure
- * filters that narrow it before a slice is passed to <WordGrid>. Query,
- * active-category, and pagination state all live in this (client) component so
- * the two filters compose (AND) before pagination — the grid always receives a
- * plain subset.
+ * The full word list is held here; the tranche, category, and search filters
+ * chain (AND) as pure filters that narrow it before a slice is passed to
+ * <WordGrid>. Selected-tranche, query, active-category, and pagination state all
+ * live in this (client) component so the filters compose before pagination — the
+ * grid always receives a plain subset. The selected tranche is also carried into
+ * Practice via the "Start Practice" link's `?tranche=` query.
  */
 export default function Home() {
-  // Source list: the full tranche. Already ordered by freq_rank in
+  // Source list: all seed words, already ordered by freq_rank in
   // data/words.json; treat as read-only (shared module instance).
   const allWords = getWords();
-  const tranche = getTranches()[0] ?? 1;
+  const trancheSummaries = getTrancheSummaries();
   const categories = getCategories();
 
+  const [activeTranche, setActiveTranche] = useState<number>(
+    trancheSummaries[0]?.tranche ?? 1,
+  );
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<WordType | null>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -54,92 +59,133 @@ export default function Home() {
     setVisibleCount(PAGE_SIZE);
   };
 
-  // Category filter then search, narrowing the list before pagination (AND
-  // semantics — order is irrelevant). allWords is a stable module reference, so
-  // this memoizes on `query` + `activeCategory`.
-  const filtered = useMemo(() => {
-    const byCategory = activeCategory
-      ? allWords.filter((w) => w.type === activeCategory)
-      : allWords;
-    return searchWords(byCategory, query);
-  }, [allWords, query, activeCategory]);
+  // Switching tranche resets pagination but deliberately preserves the active
+  // category + search — the user's filters carry across batches (the empty
+  // state below is tranche-aware so a filter with no matches reads correctly).
+  const handleTrancheChange = (next: number) => {
+    setActiveTranche(next);
+    setVisibleCount(PAGE_SIZE);
+  };
 
-  // Heading count describes the tranche, not the result set, so it stays full.
-  const trancheTotal = allWords.length;
+  // Tranche first (narrows most), then category, then search — narrowing the
+  // list before pagination (AND semantics). allWords is a stable module
+  // reference, so this memoizes on the three filter inputs.
+  const filtered = useMemo(() => {
+    const byTranche = allWords.filter((w) => w.tranche === activeTranche);
+    const byCategory = activeCategory
+      ? byTranche.filter((w) => w.type === activeCategory)
+      : byTranche;
+    return searchWords(byCategory, query);
+  }, [allWords, activeTranche, activeCategory, query]);
+
+  // Heading count describes the selected tranche (not the result set), so it
+  // reflects the whole batch and updates when the tranche changes.
+  const activeSummary =
+    trancheSummaries.find((t) => t.tranche === activeTranche) ??
+    trancheSummaries[0];
+  const trancheTotal = activeSummary?.count ?? 0;
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
-  // A non-empty trimmed query that matched nothing (the tranche itself is never
-  // empty, so an empty `filtered` can only mean "search found no matches").
+  // The selected tranche always has ≥1 word (getTrancheSummaries only emits
+  // non-empty tranches), so an empty `filtered` means the category/search
+  // excluded everything within the tranche.
   const isEmpty = filtered.length === 0;
+  const hasQuery = query.trim().length > 0;
 
   // "Start Practice" carries the Library's current scope into /practice. Search
   // text is intentionally excluded — Practice scopes by category/tranche only. The
   // next/link query object percent-encodes the CJK category for us.
-  const practiceQuery: Record<string, string> = { tranche: String(tranche) };
+  const practiceQuery: Record<string, string> = {
+    tranche: String(activeTranche),
+  };
   if (activeCategory) practiceQuery.category = activeCategory;
 
   return (
-    <main className="mx-auto max-w-container-max px-margin-page py-stack-lg">
-      <div className="flex flex-col gap-stack-md md:flex-row md:items-center md:justify-between">
-        <h1 className="text-headline-lg text-on-surface">
-          Tranche {tranche} · {trancheTotal} Essential Words
-        </h1>
-        <Link
-          href={{ pathname: '/practice', query: practiceQuery }}
-          className="self-start rounded border border-on-surface bg-on-surface px-stack-lg py-stack-md text-body-md text-paper transition-opacity motion-reduce:transition-none hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-paper md:self-auto"
-        >
-          Start Practice
-        </Link>
-      </div>
+    <main className="mx-auto w-full max-w-[1280px] px-margin-page py-stack-lg">
+      <div className="flex flex-col gap-stack-lg lg:flex-row lg:gap-gutter-grid">
+        {/* Desktop progression rail — left gutter, hidden below lg. */}
+        <TrancheRail
+          tranches={trancheSummaries}
+          active={activeTranche}
+          onChange={handleTrancheChange}
+        />
 
-      <SearchBar
-        value={query}
-        onChange={handleQueryChange}
-        placeholder={`Search Tranche ${tranche}…`}
-        className="mt-stack-lg"
-      />
-
-      {/* Filter row sits beneath the search bar and outside the empty/grid
-          branch below, so the chips stay visible (and clearable) even when a
-          search within the active category returns no matches. */}
-      <CategoryFilter
-        categories={categories}
-        active={activeCategory}
-        onChange={handleCategoryChange}
-        className="mt-stack-lg"
-      />
-
-      {isEmpty ? (
-        <p
-          role="status"
-          className="mt-stack-lg text-center text-body-md text-on-surface-variant"
-        >
-          No words match “{query}”. Try a kanji, reading, or Chinese meaning.
-        </p>
-      ) : (
-        <>
-          <WordGrid words={visible} className="mt-stack-lg" />
-
-          <div className="mt-stack-lg flex flex-col items-center gap-stack-md">
-            {hasMore && (
-              <button
-                type="button"
-                onClick={() =>
-                  setVisibleCount((count) =>
-                    Math.min(count + PAGE_SIZE, filtered.length),
-                  )
-                }
-                className="rounded border border-surface-muted px-stack-lg py-stack-md text-body-md text-on-surface transition-colors motion-reduce:transition-none hover:border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-              >
-                Load more from Tranche {tranche}
-              </button>
-            )}
-            <p className="text-body-md text-on-surface-variant">
-              Showing {visible.length} of {filtered.length} words
-            </p>
+        {/* Content column — capped at the reading width so the 3-col grid keeps
+            its calm proportions even with the rail in the left gutter. */}
+        <div className="min-w-0 flex-1 lg:max-w-container-max">
+          <div className="flex flex-col gap-stack-md md:flex-row md:items-center md:justify-between">
+            <h1 className="text-headline-lg text-on-surface">
+              Tranche {activeTranche} · {trancheTotal} Essential Words
+            </h1>
+            <Link
+              href={{ pathname: '/practice', query: practiceQuery }}
+              className="self-start rounded border border-on-surface bg-on-surface px-stack-lg py-stack-md text-body-md text-paper transition-opacity motion-reduce:transition-none hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-paper md:self-auto"
+            >
+              Start Practice
+            </Link>
           </div>
-        </>
-      )}
+
+          {/* Mobile tranche selector — collapses the rail into a chip row above
+              the search box; hidden at lg where the rail takes over. */}
+          <TrancheSelect
+            tranches={trancheSummaries}
+            active={activeTranche}
+            onChange={handleTrancheChange}
+            className="mt-stack-lg"
+          />
+
+          <SearchBar
+            value={query}
+            onChange={handleQueryChange}
+            placeholder={`Search Tranche ${activeTranche}…`}
+            className="mt-stack-lg"
+          />
+
+          {/* Filter row sits beneath the search bar and outside the empty/grid
+              branch below, so the chips stay visible (and clearable) even when a
+              search within the active category returns no matches. */}
+          <CategoryFilter
+            categories={categories}
+            active={activeCategory}
+            onChange={handleCategoryChange}
+            className="mt-stack-lg"
+          />
+
+          {isEmpty ? (
+            <p
+              role="status"
+              className="mt-stack-lg text-center text-body-md text-on-surface-variant"
+            >
+              {hasQuery
+                ? `No words match “${query}” in Tranche ${activeTranche}. Try a kanji, reading, or Chinese meaning.`
+                : `No words in Tranche ${activeTranche} match that filter.`}
+            </p>
+          ) : (
+            <>
+              <WordGrid words={visible} className="mt-stack-lg" />
+
+              <div className="mt-stack-lg flex flex-col items-center gap-stack-md">
+                {hasMore && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((count) =>
+                        Math.min(count + PAGE_SIZE, filtered.length),
+                      )
+                    }
+                    className="rounded border border-surface-muted px-stack-lg py-stack-md text-body-md text-on-surface transition-colors motion-reduce:transition-none hover:border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                  >
+                    Load more from Tranche {activeTranche}
+                  </button>
+                )}
+                <p className="text-body-md text-on-surface-variant">
+                  Showing {visible.length} of {filtered.length} words
+                </p>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
     </main>
   );
 }
