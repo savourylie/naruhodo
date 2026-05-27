@@ -110,3 +110,42 @@ export const categoryMeta: Record<WordType, CategoryMeta> = {
   '副詞・接続詞': { label: '副詞・接続詞', labelEn: 'Adverb', color: 'on-surface-variant' },
   '混種語': { label: '混種語', labelEn: 'Hybrid', color: 'on-surface-variant' },
 };
+
+/**
+ * Display label for a tranche. Kept as the single source of truth for the
+ * human-readable "level" name (e.g. "Foundations") the Tranche Rail shows
+ * beneath each batch's numeric range (TICKET-020).
+ */
+export interface TrancheLevel {
+  /** Level / theme name for the batch, e.g. "Foundations". Free text. */
+  level: string;
+}
+
+/**
+ * Per-tranche level labels, keyed by tranche number. The seed is all tranche 1,
+ * so only tranche 1 has an entry here; `getTrancheSummaries()` (lib/data.ts)
+ * falls back to a generated "Batch N" label for any tranche missing an entry,
+ * so adding tranche 2+ words never breaks the rail before its label is authored.
+ */
+export const trancheLevels: Record<number, TrancheLevel> = {
+  1: { level: 'Foundations' },
+};
+
+/**
+ * One row the Tranche Rail renders, derived from the data (TICKET-020). `count`
+ * drives the "Tranche N · X words" heading; `rangeStart`/`rangeEnd` are the
+ * freq_rank span actually present in the batch. Per-tranche PROGRESS (how many
+ * are learned) is out of scope here — that arrives in TICKET-021.
+ */
+export interface TrancheSummary {
+  /** Tranche number (the value stored on `Word.tranche`). */
+  tranche: number;
+  /** Number of words in this tranche. */
+  count: number;
+  /** Lowest freq_rank present in the tranche. */
+  rangeStart: number;
+  /** Highest freq_rank present in the tranche. */
+  rangeEnd: number;
+  /** Level label from `trancheLevels`, or a generated "Batch N" fallback. */
+  level: string;
+}
